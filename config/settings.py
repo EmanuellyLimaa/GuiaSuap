@@ -24,6 +24,8 @@ INSTALLED_APPS = [
     'Suap',
 ]
 
+AUTH_USER_MODEL = 'Suap.Usuario'
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

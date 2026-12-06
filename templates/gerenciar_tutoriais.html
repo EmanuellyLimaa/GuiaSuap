@@ -4,19 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Gerenciar tutoriais - GuiaSuap</title>
+    <title> Gerenciar tutoriais - GuiaSuap </title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body class="paginas-cadastro">
 
     <main class="cadastro-container" style="max-width: 900px;">
+
         <div class="logo">
             <h1>Guia<span>Suap</span></h1>
-            <p>Painel administrativo</p>
+            <p> Painel administrativo </p>
         </div>
 
-        <h2>Gerenciar tutoriais</h2>
-        <p>Cadastre, edite, visualize ou exclua os tutoriais da plataforma.</p>
+        <h2> Gerenciar tutoriais </h2>
+        <p> Cadastre, edite, visualize ou exclua os tutoriais da plataforma. </p>
 
         {% if messages %}
             {% for message in messages %}
@@ -31,7 +33,9 @@
         </p>
 
         <section class="lista-tutoriais-admin">
+
             {% for tutorial in tutoriais %}
+
                 <article class="tutorial-admin-card"
                          style="padding: 20px 0; border-bottom: 1px solid #dfe7e1;">
 
@@ -48,34 +52,49 @@
                         {% endif %}
                     </p>
 
-                    {% if tutorial.video_url %}
-                        <p>
-                            <a href="{{ tutorial.video_url }}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Abrir vídeo
-                            </a>
-                        </p>
+                    {% if tutorial.video_arquivo %}
+                        <video controls
+                               style="width: 100%; max-width: 600px; border-radius: 10px; margin-top: 10px;">
+
+                            <source src="{{ tutorial.video_arquivo.url }}"
+                                    type="video/mp4">
+
+                            Seu navegador não consegue reproduzir este vídeo.
+
+                        </video>
+                    {% else %}
+                        <p> Este tutorial ainda não possui vídeo. </p>
                     {% endif %}
 
-                    <div style="display: flex; gap: 16px; margin-top: 14px;">
-                        <a href="{% url 'editar_tutorial' tutorial.pk %}">
+                    <!-- Botões administrativos abaixo do vídeo -->
+                    <div style="display: flex; gap: 12px; margin-top: 16px;">
+
+                        <a href="{% url 'editar_tutorial' tutorial.pk %}"
+                           class="botao-cadastro">
                             Editar
                         </a>
 
-                        <a href="{% url 'excluir_tutorial' tutorial.pk %}">
+                        <a href="{% url 'excluir_tutorial' tutorial.pk %}"
+                           class="botao-cadastro">
                             Excluir
                         </a>
+
                     </div>
+
                 </article>
+
             {% empty %}
+
                 <p>Nenhum tutorial cadastrado ainda.</p>
+
             {% endfor %}
+
         </section>
 
         <p style="margin-top: 25px;">
             <a href="{% url 'inicio' %}">Voltar ao início</a>
         </p>
+
     </main>
 
 </body>

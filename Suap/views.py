@@ -2,9 +2,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login, logout, get_user_model
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
-
 from .forms import CadastroForm, TutorialForm
-from .models import Tutorial
+from .models import Tutorial, Comentario, Curtida
+from django.http import JsonResponse
 
 Usuario = get_user_model()
 
@@ -225,3 +225,119 @@ def tutoriais(request):
 # Página base, caso seja utilizada em outras partes do projeto
 def base(request):
     return render(request, 'base.html')
+
+
+# Verifica se a conta é de um aluno
+def aluno_ativo(user):
+    return user.is_authenticated and user.is_active and not user.is_staff
+
+
+# Cadastrar comentário
+@login_required
+@require_POST
+def adicionar_comentario(request):
+    if not aluno_ativo(request.user):
+        return JsonResponse({'erro': 'Apenas alunos podem comentar.'}, status=403)
+
+    tutorial_id = request.POST.get('tutorial_id')
+    texto = request.POST.get('texto', '').strip()
+
+    if not texto:
+        return JsonResponse({'erro': 'Digite um comentário.'}, status=400)
+
+    tutorial = get_object_or_404(Tutorial, id=tutorial_id, publicado=True)
+
+    comentario = Comentario.objects.create(
+        usuario=request.user,
+        tutorial=tutorial,
+        texto=texto
+    )
+
+    return JsonResponse({
+        'sucesso': True,
+        'id': comentario.id,
+        'nome': request.user.nome_completo,
+        'texto': comentario.texto,
+        'data': comentario.criado_em.strftime('%d/%m/%Y %H:%M'),
+        'total': tutorial.comentarios.count()
+    })
+
+
+# Editar comentário
+@login_required
+@require_POST
+def editar_comentario(request):
+    if not aluno_ativo(request.user):
+        return JsonResponse({'erro': 'Acesso não permitido.'}, status=403)
+
+    comentario_id = request.POST.get('comentario_id')
+    texto = request.POST.get('texto', '').strip()
+
+    if not texto:
+        return JsonResponse({'erro': 'O comentário não pode ficar vazio.'}, status=400)
+
+    comentario = get_object_or_404(
+        Comentario,
+        id=comentario_id,
+        usuario=request.user
+    )
+
+    comentario.texto = texto
+    comentario.save()
+
+    return JsonResponse({
+        'sucesso': True,
+        'texto': comentario.texto
+    })
+
+
+# Excluir comentário
+@login_required
+@require_POST
+def excluir_comentario(request):
+    if not aluno_ativo(request.user):
+        return JsonResponse({'erro': 'Acesso não permitido.'}, status=403)
+
+    comentario_id = request.POST.get('comentario_id')
+
+    comentario = get_object_or_404(
+        Comentario,
+        id=comentario_id,
+        usuario=request.user
+    )
+
+    tutorial = comentario.tutorial
+    comentario.delete()
+
+    return JsonResponse({
+        'sucesso': True,
+        'total': tutorial.comentarios.count()
+    })
+
+
+# Curtir ou descurtir tutorial
+@login_required
+@require_POST
+def alternar_curtida(request):
+    if not aluno_ativo(request.user):
+        return JsonResponse({'erro': 'Apenas alunos podem curtir.'}, status=403)
+
+    tutorial_id = request.POST.get('tutorial_id')
+    tutorial = get_object_or_404(Tutorial, id=tutorial_id, publicado=True)
+
+    curtida, criada = Curtida.objects.get_or_create(
+        usuario=request.user,
+        tutorial=tutorial
+    )
+
+    if not criada:
+        curtida.delete()
+        curtiu = False
+    else:
+        curtiu = True
+
+    return JsonResponse({
+        'sucesso': True,
+        'curtiu': curtiu,
+        'total': tutorial.curtidas.count()
+    })

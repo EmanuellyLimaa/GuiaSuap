@@ -48,3 +48,62 @@ class Tutorial(models.Model):
 
     def __str__(self):
         return self.titulo
+
+
+class Comentario(models.Model):
+    usuario = models.ForeignKey(
+        Usuario,
+        on_delete=models.CASCADE,
+        related_name='comentarios'
+    )
+
+    tutorial = models.ForeignKey(
+        Tutorial,
+        on_delete=models.CASCADE,
+        related_name='comentarios'
+    )
+
+    texto = models.TextField(
+        verbose_name='Comentário'
+    )
+
+    criado_em = models.DateTimeField(auto_now_add=True)
+    atualizado_em = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-criado_em']
+        verbose_name = 'Comentário'
+        verbose_name_plural = 'Comentários'
+
+    def __str__(self):
+        return f'{self.usuario} - {self.tutorial}'
+
+
+class Curtida(models.Model):
+    usuario = models.ForeignKey(
+        Usuario,
+        on_delete=models.CASCADE,
+        related_name='curtidas'
+    )
+
+    tutorial = models.ForeignKey(
+        Tutorial,
+        on_delete=models.CASCADE,
+        related_name='curtidas'
+    )
+
+    criado_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Curtida'
+        verbose_name_plural = 'Curtidas'
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['usuario', 'tutorial'],
+                name='curtida_unica_por_usuario_tutorial'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.usuario} curtiu {self.tutorial}'

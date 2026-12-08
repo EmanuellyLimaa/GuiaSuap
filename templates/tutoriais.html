@@ -37,10 +37,9 @@
         <section class="lista-tutoriais">
 
             {% for tutorial in tutoriais %}
-                <article class="card-tutorial" data-tutorial-id="{{ tutorial.id }}">
+                <article class="card-tutorial" data-tutorial-id="{{ tutorial.id }}" data-url-editar="{% url 'editar_comentario' %}" data-url-excluir="{% url 'excluir_comentario' %}">
 
                     <h2>{{ tutorial.titulo }}</h2>
-
                     <p>{{ tutorial.descricao }}</p>
 
                     {% if tutorial.video_arquivo %}
@@ -61,7 +60,7 @@
                     <!-- Curtidas -->
                     <div class="interacao-tutorial">
 
-                        <form class="form-curtida" method="POST">
+                        <form class="form-curtida" method="POST" action="{% url 'alternar_curtida' %}">
                             {% csrf_token %}
 
                             <input
@@ -86,7 +85,7 @@
 
                         <h3>Comentários</h3>
 
-                        <form class="form-comentario" method="POST">
+                        <form class="form-comentario" method="POST" action="{% url 'adicionar_comentario' %}">
                             {% csrf_token %}
 
                             <input

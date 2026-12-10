@@ -2,9 +2,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login, logout, get_user_model
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.views.decorators.http import require_POST
 from .forms import CadastroForm, TutorialForm
 from .models import Tutorial, Comentario, Curtida
 from django.http import JsonResponse
+from django.db.models import Exists, OuterRef
 
 Usuario = get_user_model()
 
@@ -214,6 +216,13 @@ def tutoriais(request):
 
     tutoriais_publicados = Tutorial.objects.filter(
         publicado=True
+    ).annotate(
+        usuario_curtiu=Exists(
+            Curtida.objects.filter(
+                tutorial=OuterRef('pk'),
+                usuario=request.user
+            )
+        )
     )
 
     return render(

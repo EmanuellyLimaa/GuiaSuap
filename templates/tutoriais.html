@@ -2,6 +2,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,137 +38,121 @@
         <section class="lista-tutoriais">
 
             {% for tutorial in tutoriais %}
-                <article class="card-tutorial" data-tutorial-id="{{ tutorial.id }}" data-url-editar="{% url 'editar_comentario' %}" data-url-excluir="{% url 'excluir_comentario' %}">
+            <article class="card-tutorial" data-tutorial-id="{{ tutorial.id }}"
+                data-url-editar="{% url 'editar_comentario' %}" data-url-excluir="{% url 'excluir_comentario' %}">
 
-                    <h2>{{ tutorial.titulo }}</h2>
-                    <p>{{ tutorial.descricao }}</p>
+                <h2>{{ tutorial.titulo }}</h2>
+                <p>{{ tutorial.descricao }}</p>
 
-                    {% if tutorial.video_arquivo %}
-                        <video controls width="100%">
-                            <source
-                                src="{{ tutorial.video_arquivo.url }}"
-                                type="video/mp4"
-                            >
-                            Seu navegador não consegue reproduzir
-                            este vídeo.
-                        </video>
-                    {% else %}
-                        <p>
-                            O vídeo deste tutorial ainda não foi enviado.
-                        </p>
-                    {% endif %}
+                {% if tutorial.video_arquivo %}
+                <video controls width="100%">
+                    <source src="{{ tutorial.video_arquivo.url }}" type="video/mp4">
+                    Seu navegador não consegue reproduzir
+                    este vídeo.
+                </video>
+                {% else %}
+                <p>
+                    O vídeo deste tutorial ainda não foi enviado.
+                </p>
+                {% endif %}
 
-                    <!-- Curtidas -->
-                    <div class="interacao-tutorial">
+                <!-- Curtidas -->
+                <div class="interacao-tutorial">
 
-                        <form class="form-curtida" method="POST" action="{% url 'alternar_curtida' %}">
-                            {% csrf_token %}
+                    <form class="form-curtida" method="POST" action="{% url 'alternar_curtida' %}">
+                        {% csrf_token %}
 
-                            <input
-                                type="hidden"
-                                name="tutorial_id"
-                                value="{{ tutorial.id }}"
-                            >
+                        <input type="hidden" name="tutorial_id" value="{{ tutorial.id }}">
 
-                            <button type="submit" class="botao-curtir">
-                                👍 Curtir
-                            </button>
+                        <button type="submit" class="botao-curtir {% if tutorial.usuario_curtiu %}curtido{% endif %}">
+                            {% if tutorial.usuario_curtiu %}
+                            👍 Curtido
+                            {% else %}
+                            👍 Curtir
+                            {% endif %}
+                        </button>
 
-                            <span class="quantidade-curtidas">
-                                {{ tutorial.curtidas.count }}
-                            </span>
-                        </form>
+                        <span class="quantidade-curtidas">
+                            {{ tutorial.curtidas.count }}
+                        </span>
+                    </form>
 
-                    </div>
+                </div>
 
-                    <!-- Comentários -->
-                    <section class="area-comentarios">
+                <!-- Comentários -->
+                <section class="area-comentarios">
 
-                        <h3>Comentários</h3>
+                    <h3>Comentários</h3>
 
-                        <form class="form-comentario" method="POST" action="{% url 'adicionar_comentario' %}">
-                            {% csrf_token %}
+                    <form class="form-comentario" method="POST" action="{% url 'adicionar_comentario' %}">
+                        {% csrf_token %}
 
-                            <input
-                                type="hidden"
-                                name="tutorial_id"
-                                value="{{ tutorial.id }}"
-                            >
+                        <input type="hidden" name="tutorial_id" value="{{ tutorial.id }}">
 
-                            <textarea
-                                name="texto"
-                                placeholder="Escreva sua dúvida ou comentário..."
-                                rows="3"
-                                required
-                            ></textarea>
+                        <textarea name="texto" placeholder="Escreva sua dúvida ou comentário..." rows="3"
+                            required></textarea>
 
-                            <button type="submit">
-                                Enviar comentário
-                            </button>
-                        </form>
+                        <button type="submit">
+                            Enviar comentário
+                        </button>
+                    </form>
 
-                        <div class="lista-comentarios">
+                    <div class="lista-comentarios">
 
-                            {% for comentario in tutorial.comentarios.all %}
-                                <div class="comentario" data-comentario-id="{{ comentario.id }}">
+                        {% for comentario in tutorial.comentarios.all %}
+                        <div class="comentario" data-comentario-id="{{ comentario.id }}">
 
-                                    <strong>
-                                        {{ comentario.usuario.nome_completo }}
-                                    </strong>
+                            <strong>
+                                {{ comentario.usuario.nome_completo }}
+                            </strong>
 
-                                    <p class="texto-comentario">
-                                        {{ comentario.texto }}
-                                    </p>
+                            <p class="texto-comentario">
+                                {{ comentario.texto }}
+                            </p>
 
-                                    <small>
-                                        {{ comentario.criado_em|date:"d/m/Y H:i" }}
-                                    </small>
+                            <small>
+                                {{ comentario.criado_em|date:"d/m/Y H:i" }}
+                            </small>
 
-                                    {% if comentario.usuario == request.user %}
+                            {% if comentario.usuario == request.user %}
 
-                                        <div class="acoes-comentario">
+                            <div class="acoes-comentario">
 
-                                            <button
-                                                type="button"
-                                                class="botao-editar-comentario"
-                                            >
-                                                Editar
-                                            </button>
+                                <button type="button" class="botao-editar-comentario">
+                                    Editar
+                                </button>
 
-                                            <button
-                                                type="button"
-                                                class="botao-excluir-comentario"
-                                            >
-                                                Excluir
-                                            </button>
+                                <button type="button" class="botao-excluir-comentario">
+                                    Excluir
+                                </button>
 
-                                        </div>
+                            </div>
 
-                                    {% endif %}
-
-                                </div>
-
-                            {% empty %}
-                                <p class="sem-comentarios">
-                                    Ainda não há comentários neste tutorial.
-                                </p>
-                            {% endfor %}
+                            {% endif %}
 
                         </div>
 
-                    </section>
+                        {% empty %}
+                        <p class="sem-comentarios">
+                            Ainda não há comentários neste tutorial.
+                        </p>
+                        {% endfor %}
 
-                </article>
+                    </div>
+
+                </section>
+
+            </article>
 
             {% empty %}
-                <div class="sem-tutoriais">
-                    <h3> Nenhum tutorial disponível ainda. </h3>
+            <div class="sem-tutoriais">
+                <h3> Nenhum tutorial disponível ainda. </h3>
 
-                    <p>
-                        Em breve, novos vídeos serão adicionados
-                        para ajudar você a utilizar o SUAP.
-                    </p>
-                </div>
+                <p>
+                    Em breve, novos vídeos serão adicionados
+                    para ajudar você a utilizar o SUAP.
+                </p>
+            </div>
             {% endfor %}
 
         </section>
@@ -186,4 +171,5 @@
     <script src="{% static 'js/script.js' %}"></script>
 
 </body>
+
 </html>

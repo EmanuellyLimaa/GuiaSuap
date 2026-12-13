@@ -11,10 +11,8 @@ function mostrarSenha() {
     }
 }
 
-
 //essa funcionalidade vai ser carregada quando a página estiver pronta
 document.addEventListener("DOMContentLoaded", function () {
-
 
     //vai buscar os tutoriais
     const campoBusca = document.getElementById("buscar-tutorial");
@@ -42,7 +40,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
     //funcoes que vão auxiliar o ajax
     function obterCSRF(formulario) {
         return formulario.querySelector(
@@ -69,7 +66,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return resultado;
     }
-
 
     //adicionar os comentarios
     document.querySelectorAll(".form-comentario").forEach(function (formulario) {

@@ -1,8 +1,6 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +8,10 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
-<body class="paginas-cadastro">
+<body class="pagina-tutoriais">
 
     <header class="cabecalho">
+
         <div class="logo">
             <h1>Guia<span>Suap</span></h1>
             <p>Desbravando o SUAP sem mistérios</p>
@@ -20,48 +19,53 @@
 
         <nav>
             <a href="{% url 'inicio' %}">Início</a>
-            <a href="{% url 'login' %}">Login</a>
             <a href="{% url 'tutoriais' %}">Tutoriais</a>
         </nav>
+
     </header>
 
     <main class="tutoriais-container">
 
         <section class="introducao-tutoriais">
-            <h2>Tutoriais em vídeos</h2>
+
+            <span class="etiqueta">APRENDA COM O GUIASUAP</span>
+
+            <h2>Tutoriais em vídeo</h2>
 
             <p>
                 Aprenda a utilizar o SUAP com nossos tutoriais
                 e tenha mais autonomia na sua rotina acadêmica.
             </p>
+
         </section>
 
-        <section class="lista-tutoriais">
+        <section class="busca-tutoriais">
 
-            <!-- Barra de pesquisa -->
-            <div class="busca-tutoriais">
-                <input
-                    type="text"
-                    id="buscar-tutorial"
-                    placeholder="Pesquisar tutoriais..."
-                    aria-label="Pesquisar tutoriais"
-                >
-            </div>
+            <input
+                type="search"
+                id="buscar-tutorial"
+                placeholder="Pesquisar tutorial..."
+                aria-label="Pesquisar tutorial"
+            >
 
-            <!-- Os tutoriais serão carregados por AJAX -->
-            <div id="lista-tutoriais">
+        </section>
+
+        <p id="nenhum-tutorial" hidden>
+            Nenhum tutorial encontrado com esse nome.
+        </p>
+
+        <section id="lista-tutoriais" class="lista-tutoriais">
+
+            <div class="carregando">
                 <p>Carregando tutoriais...</p>
             </div>
-
-            <!-- Mensagem para pesquisa sem resultados -->
-            <p id="nenhum-tutorial" style="display: none;">
-                Nenhum tutorial encontrado.
-            </p>
 
         </section>
 
         <div class="voltar-inicio">
-            <a href="{% url 'inicio' %}">Voltar ao início</a>
+            <a href="{% url 'inicio' %}">
+                ← Voltar ao início
+            </a>
         </div>
 
     </main>

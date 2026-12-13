@@ -1,7 +1,10 @@
+
 {% for tutorial in tutoriais %}
-<article class="card-tutorial" data-tutorial-id="{{ tutorial.id }}"
-    data-url-editar="{% url 'editar_comentario' %}"
-    data-url-excluir="{% url 'excluir_comentario' %}">
+
+<article class="card-tutorial"
+         data-tutorial-id="{{ tutorial.id }}"
+         data-url-editar="{% url 'editar_comentario' %}"
+         data-url-excluir="{% url 'excluir_comentario' %}">
 
     <h2>{{ tutorial.titulo }}</h2>
 
@@ -16,91 +19,164 @@
         <p>O vídeo deste tutorial ainda não foi enviado.</p>
     {% endif %}
 
-    <form class="form-curtida" method="POST" action="{% url 'alternar_curtida' %}">
-        {% csrf_token %}
-        <input type="hidden" name="tutorial_id" value="{{ tutorial.id }}">
+    <div class="interacao-tutorial">
 
-        <button type="submit"
-            class="botao-curtir {% if tutorial.usuario_curtiu %}curtido{% endif %}">
-            {% if tutorial.usuario_curtiu %}
-                👍 Curtido
-            {% else %}
-                👍 Curtir
-            {% endif %}
-        </button>
+        <form class="form-curtida"
+              method="POST"
+              action="{% url 'alternar_curtida' %}">
 
-        <span class="quantidade-curtidas">
-            {{ tutorial.curtidas.count }}
-        </span>
-    </form>
+            {% csrf_token %}
 
-    <form class="form-comentario" method="POST" action="{% url 'adicionar_comentario' %}">
-        {% csrf_token %}
-        <input type="hidden" name="tutorial_id" value="{{ tutorial.id }}">
+            <input type="hidden"
+                   name="tutorial_id"
+                   value="{{ tutorial.id }}">
 
-        <textarea name="texto"
-            placeholder="Escreva sua dúvida ou comentário..."
-            rows="3"
-            required></textarea>
+            <button type="submit"
+                    class="botao-curtir {% if tutorial.usuario_curtiu %}curtido{% endif %}">
 
-        <button type="submit">Enviar comentário</button>
-    </form>
-
-    <div class="lista-comentarios">
-        {% for comentario in tutorial.comentarios.all %}
-            <div class="comentario" data-comentario-id="{{ comentario.id }}">
-                <strong>{{ comentario.usuario.nome_completo }}</strong>
-
-                <p class="texto-comentario">{{ comentario.texto }}</p>
-
-                <small>{{ comentario.criado_em|date:"d/m/Y H:i" }}</small>
-
-                {% if comentario.usuario == request.user %}
-                    <div class="acoes-comentario">
-                        <button type="button" class="botao-editar-comentario">
-                            Editar
-                        </button>
-
-                        <button type="button" class="botao-excluir-comentario">
-                            Excluir
-                        </button>
-                    </div>
+                {% if tutorial.usuario_curtiu %}
+                    👍 Curtido
+                {% else %}
+                    👍 Curtir
                 {% endif %}
-            </div>
-        {% empty %}
-            <p class="sem-comentarios">
-                Ainda não há comentários neste tutorial.
-            </p>
-        {% endfor %}
+
+            </button>
+
+            <span class="quantidade-curtidas">
+                {{ tutorial.curtidas.count }}
+            </span>
+
+        </form>
+
     </div>
+
+    <section class="area-comentarios">
+
+        <h3>Comentários</h3>
+
+        <form class="form-comentario"
+              method="POST"
+              action="{% url 'adicionar_comentario' %}">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="tutorial_id"
+                   value="{{ tutorial.id }}">
+
+            <textarea
+                name="texto"
+                placeholder="Escreva sua dúvida ou comentário..."
+                rows="3"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Enviar comentário
+            </button>
+
+        </form>
+
+        <div class="lista-comentarios">
+
+            {% for comentario in tutorial.comentarios.all %}
+
+                <div class="comentario"
+                     data-comentario-id="{{ comentario.id }}">
+
+                    <strong>
+                        {{ comentario.usuario.nome_completo }}
+                    </strong>
+
+                    <p class="texto-comentario">
+                        {{ comentario.texto }}
+                    </p>
+
+                    <small>
+                        {{ comentario.criado_em|date:"d/m/Y H:i" }}
+                    </small>
+
+                    {% if comentario.usuario == request.user %}
+
+                        <div class="acoes-comentario">
+
+                            <button type="button"
+                                    class="botao-editar-comentario">
+                                Editar
+                            </button>
+
+                            <button type="button"
+                                    class="botao-excluir-comentario">
+                                Excluir
+                            </button>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p class="sem-comentarios">
+                    Ainda não há comentários neste tutorial.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
 </article>
+
 {% empty %}
+
 <div class="sem-tutoriais">
+
     <h3>Nenhum tutorial disponível ainda.</h3>
-    <p>Em breve, novos vídeos serão adicionados para ajudar você a utilizar o SUAP.</p>
+
+    <p>
+        Em breve, novos vídeos serão adicionados
+        para ajudar você a utilizar o SUAP.
+    </p>
+
 </div>
+
 {% endfor %}
 
 
 {% if tutoriais.paginator.num_pages > 1 %}
+
 <nav class="paginacao" aria-label="Paginação dos tutoriais">
 
     {% if tutoriais.has_previous %}
+
         <a href="{% url 'ajax_tutoriais' %}?p={{ tutoriais.previous_page_number }}"
-           class="link-paginacao">Anterior</a>
+           class="link-paginacao">
+            Anterior
+        </a>
+
     {% endif %}
 
     {% for numero in tutoriais.paginator.page_range %}
+
         <a href="{% url 'ajax_tutoriais' %}?p={{ numero }}"
            class="link-paginacao {% if tutoriais.number == numero %}pagina-atual{% endif %}">
             {{ numero }}
         </a>
+
     {% endfor %}
 
     {% if tutoriais.has_next %}
+
         <a href="{% url 'ajax_tutoriais' %}?p={{ tutoriais.next_page_number }}"
-           class="link-paginacao">Próxima</a>
+           class="link-paginacao">
+            Próxima
+        </a>
+
     {% endif %}
 
 </nav>
+
 {% endif %}

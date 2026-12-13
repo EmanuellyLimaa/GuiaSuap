@@ -4,26 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> GuiaSuap | Início </title>
+    <title>GuiaSuap | Início</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
-<body class="inicio-page" id="inicio">
+<body class="inicio-page">
 
-    <!-- Cabeçalho -->
     <header class="inicio-header">
-        <div class="inicio-container">
+        <div class="inicio-container inicio-header-conteudo">
 
-            <a href="#inicio" class="inicio-logo">
-                <img src="{% static 'img/logomarca.png' %}"
-                     alt="Logo do GuiaSuap">
+            <a href="{% url 'inicio' %}" class="inicio-logo">
+                <img src="{% static 'img/logomarca.png' %}" alt="Logo GuiaSuap">
                 <h1>Guia<span>Suap</span></h1>
             </a>
 
             <nav class="inicio-nav">
-                <a href="#inicio"> Início </a>
-                <a href="#sobre"> Sobre o projeto </a>
-                <a href="{% url 'login' %}"> Entrar </a>
+                <a href="{% url 'inicio' %}">Início</a>
+                <a href="#sobre">Sobre o projeto</a>
+                <a href="{% url 'login' %}">Entrar</a>
                 <a href="{% url 'cadastro' %}" class="botao-cadastro">
                     Criar conta
                 </a>
@@ -34,8 +32,7 @@
 
     <main>
 
-        <!-- Seção inicial -->
-        <section class="inicio-hero" id="inicio-conteudo">
+        <section class="inicio-hero">
             <div class="inicio-container inicio-hero-conteudo">
 
                 <div class="inicio-texto">
@@ -46,7 +43,7 @@
 
                     <h2>
                         Desbravando o SUAP
-                        <span> sem mistérios! </span>
+                        <span>sem mistérios!</span>
                     </h2>
 
                     <p>
@@ -58,17 +55,13 @@
                     </p>
 
                     <div class="inicio-botoes">
-
-                        <a href="{% url 'cadastro' %}"
-                           class="botao-cadastro">
+                        <a href="{% url 'cadastro' %}" class="botao-cadastro">
                             Criar minha conta
                         </a>
 
-                        <a href="{% url 'login' %}"
-                           class="botao-secundario">
+                        <a href="{% url 'login' %}" class="botao-secundario">
                             Já tenho cadastro
                         </a>
-
                     </div>
 
                 </div>
@@ -81,7 +74,6 @@
             </div>
         </section>
 
-        <!-- Sobre o projeto -->
         <section class="inicio-beneficios" id="sobre">
 
             <div class="inicio-container">
@@ -99,9 +91,7 @@
 
                     <article class="beneficio-card">
                         <div class="beneficio-icone">▶</div>
-
-                        <h3> Tutoriais em vídeo </h3>
-
+                        <h3>Tutoriais em vídeo</h3>
                         <p>
                             Aprenda a utilizar as principais
                             funcionalidades do SUAP passo a passo.
@@ -110,9 +100,7 @@
 
                     <article class="beneficio-card">
                         <div class="beneficio-icone">?</div>
-
-                        <h3> Orientações simples </h3>
-
+                        <h3>Orientações simples</h3>
                         <p>
                             Encontre informações que facilitam sua
                             adaptação à rotina acadêmica do IFRN.
@@ -121,9 +109,7 @@
 
                     <article class="beneficio-card">
                         <div class="beneficio-icone">✓</div>
-
-                        <h3> Mais autonomia </h3>
-
+                        <h3>Mais autonomia</h3>
                         <p>
                             Consulte os conteúdos e esclareça suas
                             dúvidas para utilizar o sistema com
@@ -134,33 +120,32 @@
                 </div>
 
             </div>
-
         </section>
 
-        <!-- Chamada para cadastro -->
         <section class="inicio-chamada">
 
             <div class="inicio-container">
-
-                <h2> Pronto para começar? </h2>
+                <h2>Pronto para começar?</h2>
 
                 <p>
                     Crie sua conta e explore os recursos do GuiaSuap.
                 </p>
 
-                <a href="{% url 'cadastro' %}"
-                   class="botao-cadastro">
+                <a href="{% url 'cadastro' %}" class="botao-cadastro">
                     Começar agora
                 </a>
             </div>
+
         </section>
+
     </main>
 
-    <!-- Rodapé -->
     <footer class="inicio-footer">
         <div class="inicio-container">
-            <p>© 2026 GuiaSuap</p>
-            <a href="#inicio">Voltar ao início ↑</a>
+            <p>© 2026 GuiaSuap — IFRN</p>
+            <a href="#topo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                Voltar ao início ↑
+            </a>
         </div>
     </footer>
 

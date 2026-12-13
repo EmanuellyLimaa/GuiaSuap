@@ -1,0 +1,259 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre o Projeto | GuiaSuap</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="sobre-page">
+
+    <!-- Cabeçalho -->
+    <header class="sobre-header">
+
+        <div class="sobre-header-container">
+
+            <a href="{% url 'inicio' %}" class="sobre-logo">
+                <img src="{% static 'img/logomarca.png' %}"
+                     alt="Logo do GuiaSuap">
+                <span>Guia<span>Suap</span></span>
+            </a>
+
+            <nav class="sobre-nav">
+                <a href="{% url 'inicio' %}">Início</a>
+
+                <a href="{% url 'sobre' %}" class="ativo">
+                    Sobre o projeto
+                </a>
+
+                <a href="{% url 'login' %}">Entrar</a>
+
+                <a href="{% url 'cadastro' %}" class="sobre-botao">
+                    Criar conta
+                </a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- Apresentação -->
+        <section class="sobre-hero">
+
+            <div class="sobre-container">
+
+                <span class="sobre-etiqueta">
+                    CONHEÇA O GUIASUAP
+                </span>
+
+                <h1>
+                    Desbravando o SUAP
+                    <span>sem mistérios!</span>
+                </h1>
+
+                <p>
+                    O GuiaSuap é um projeto desenvolvido para facilitar
+                    o acesso e a navegação dos estudantes no Sistema
+                    Unificado de Administração Pública (SUAP) do IFRN.
+                    Por meio de orientações simples e tutoriais em vídeo,
+                    buscamos tornar a experiência dos alunos mais fácil,
+                    prática e acessível.
+                </p>
+
+                <a href="{% url 'cadastro' %}" class="sobre-cta">
+                    Faça parte do GuiaSuap
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Sobre o projeto -->
+        <section class="sobre-secao">
+
+            <div class="sobre-container">
+
+                <div class="sobre-titulo">
+                    <span>O PROJETO</span>
+                    <h2>Por que o GuiaSuap foi criado?</h2>
+                </div>
+
+                <div class="sobre-texto-card">
+
+                    <p>
+                        O SUAP é uma plataforma utilizada pelos estudantes
+                        do IFRN para acompanhar diversas atividades da
+                        vida acadêmica. Entretanto, para alunos que estão
+                        ingressando na instituição, conhecer e utilizar
+                        todas as suas funcionalidades pode ser um desafio.
+                    </p>
+
+                    <p>
+                        Pensando nisso, surgiu o GuiaSuap, uma iniciativa
+                        que busca reunir informações e orientações em um
+                        ambiente digital intuitivo, ajudando os estudantes
+                        a compreender melhor o funcionamento do sistema.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Objetivo -->
+        <section class="sobre-objetivo">
+
+            <div class="sobre-container">
+
+                <div class="sobre-titulo">
+                    <span>NOSSA FINALIDADE</span>
+                    <h2>Objetivo geral</h2>
+                </div>
+
+                <div class="objetivo-card">
+
+                    <div class="objetivo-icone">🎯</div>
+
+                    <p>
+                        Desenvolver um guia digital intuitivo e acessível
+                        que facilite o acesso e a navegação dos estudantes
+                        no SUAP, por meio de tutoriais, orientações e
+                        recursos de interação.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Objetivos específicos -->
+        <section class="sobre-secao">
+
+            <div class="sobre-container">
+
+                <div class="sobre-titulo">
+                    <span>O QUE BUSCAMOS</span>
+                    <h2>Objetivos específicos</h2>
+                </div>
+
+                <div class="sobre-grid">
+
+                    <article class="sobre-card">
+                        <div class="sobre-card-icone">🔎</div>
+                        <h3>Identificar dificuldades</h3>
+                        <p>
+                            Mapear as principais dúvidas dos estudantes
+                            em relação à utilização do SUAP.
+                        </p>
+                    </article>
+
+                    <article class="sobre-card">
+                        <div class="sobre-card-icone">🎥</div>
+                        <h3>Produzir tutoriais</h3>
+                        <p>
+                            Elaborar orientações ilustradas e vídeos
+                            explicativos sobre as funcionalidades
+                            da plataforma.
+                        </p>
+                    </article>
+
+                    <article class="sobre-card">
+                        <div class="sobre-card-icone">💬</div>
+                        <h3>Promover interação</h3>
+                        <p>
+                            Disponibilizar recursos para que os alunos
+                            possam compartilhar dúvidas e experiências.
+                        </p>
+                    </article>
+
+                    <article class="sobre-card">
+                        <div class="sobre-card-icone">✓</div>
+                        <h3>Avaliar a experiência</h3>
+                        <p>
+                            Verificar a clareza, a facilidade de uso
+                            e a utilidade dos conteúdos disponibilizados.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Metodologia -->
+        <section class="sobre-metodologia">
+
+            <div class="sobre-container">
+
+                <div class="sobre-titulo">
+                    <span>COMO FOI DESENVOLVIDO</span>
+                    <h2>Metodologia</h2>
+                </div>
+
+                <div class="metodologia-conteudo">
+
+                    <p>
+                        O desenvolvimento do GuiaSuap envolve a identificação
+                        das principais dificuldades enfrentadas pelos
+                        estudantes durante a utilização do SUAP, seguida
+                        da organização das informações e da produção de
+                        conteúdos explicativos.
+                    </p>
+
+                    <p>
+                        A plataforma reúne tutoriais em vídeo e ferramentas
+                        de interação, permitindo que os usuários consultem
+                        os conteúdos, registrem comentários e compartilhem
+                        suas dúvidas. A proposta também considera a avaliação
+                        da clareza e da facilidade de utilização do sistema.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chamada final -->
+        <section class="sobre-chamada">
+
+            <div class="sobre-container">
+
+                <h2>Aprender a utilizar o SUAP ficou mais fácil!</h2>
+
+                <p>
+                    Explore os conteúdos e descubra como o GuiaSuap
+                    pode ajudar na sua rotina acadêmica.
+                </p>
+
+                <a href="{% url 'cadastro' %}">
+                    Começar agora
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="sobre-footer">
+
+        <div class="sobre-container">
+
+            <p>© 2026 GuiaSuap — IFRN</p>
+
+            <a href="{% url 'inicio' %}">
+                Voltar para o início ↑
+            </a>
+        </div>
+    </footer>
+</body>
+</html>

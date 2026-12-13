@@ -1624,3 +1624,395 @@ body.pagina-tutoriais {
     border-color: var(--verde);
     box-shadow: 0 0 0 3px rgba(22, 132, 71, 0.12);
 }
+
+/* =========================================
+   PÁGINA SOBRE O PROJETO - GUIASUAP
+========================================= */
+
+.sobre-page {
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    overflow-x: hidden;
+}
+
+/* Cabeçalho */
+
+.sobre-header {
+    width: 100%;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+}
+
+.sobre-header-container {
+    max-width: var(--largura);
+    min-height: 85px;
+    margin: 0 auto;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.sobre-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--verde-escuro);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.sobre-logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.sobre-logo span span {
+    color: var(--verde);
+}
+
+.sobre-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.sobre-nav a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.sobre-nav a:hover,
+.sobre-nav a.ativo {
+    color: var(--verde);
+}
+
+.sobre-nav .sobre-botao {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--verde);
+    color: var(--branco);
+}
+
+.sobre-nav .sobre-botao:hover {
+    background: var(--verde-escuro);
+    color: var(--branco);
+}
+
+/* Apresentação */
+
+.sobre-hero {
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #eaf5ec, #f7faf7);
+    text-align: center;
+}
+
+.sobre-container {
+    width: 100%;
+    max-width: var(--largura);
+    margin: 0 auto;
+}
+
+.sobre-etiqueta,
+.sobre-titulo span {
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.sobre-hero h1 {
+    margin: 18px 0;
+    color: var(--verde-escuro);
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+}
+
+.sobre-hero h1 span {
+    display: block;
+    color: var(--verde);
+}
+
+.sobre-hero p {
+    max-width: 760px;
+    margin: 0 auto 28px;
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.sobre-cta {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 9px;
+    background: var(--verde);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.sobre-cta:hover {
+    background: var(--verde-escuro);
+}
+
+/* Seções */
+
+.sobre-secao,
+.sobre-objetivo,
+.sobre-metodologia {
+    padding: 75px 20px;
+}
+
+.sobre-objetivo {
+    background: var(--verde-claro);
+}
+
+.sobre-titulo {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.sobre-titulo h2 {
+    margin-top: 10px;
+    color: var(--verde-escuro);
+    font-size: 30px;
+}
+
+/* Apresentação do projeto */
+
+.sobre-texto-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+    border: 1px solid var(--borda);
+    border-radius: 15px;
+    background: var(--branco);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.sobre-texto-card p,
+.metodologia-conteudo p {
+    color: var(--texto-suave);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.sobre-texto-card p + p,
+.metodologia-conteudo p + p {
+    margin-top: 18px;
+}
+
+/* Objetivo geral */
+
+.objetivo-card {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border-radius: 15px;
+    background: var(--branco);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.objetivo-icone {
+    font-size: 48px;
+}
+
+.objetivo-card p {
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Objetivos específicos */
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.sobre-card {
+    padding: 27px 22px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--branco);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.sobre-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+}
+
+.sobre-card-icone {
+    margin-bottom: 15px;
+    font-size: 32px;
+}
+
+.sobre-card h3 {
+    margin-bottom: 10px;
+    color: var(--verde-escuro);
+    font-size: 17px;
+}
+
+.sobre-card p {
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Metodologia */
+
+.metodologia-conteudo {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    border-left: 4px solid var(--verde);
+    border-radius: 10px;
+    background: var(--branco);
+}
+
+/* Chamada final */
+
+.sobre-chamada {
+    padding: 65px 20px;
+    background: var(--verde);
+    color: var(--branco);
+    text-align: center;
+}
+
+.sobre-chamada h2 {
+    margin-bottom: 15px;
+    font-size: 29px;
+}
+
+.sobre-chamada p {
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.7;
+}
+
+.sobre-chamada a {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    background: var(--branco);
+    color: var(--verde-escuro);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sobre-chamada a:hover {
+    background: var(--verde-claro);
+}
+
+/* Rodapé */
+
+.sobre-footer {
+    padding: 23px 20px;
+    background: var(--branco);
+    border-top: 1px solid var(--borda);
+}
+
+.sobre-footer .sobre-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.sobre-footer p,
+.sobre-footer a {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.sobre-footer a {
+    text-decoration: none;
+}
+
+.sobre-footer a:hover {
+    color: var(--verde);
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+    .sobre-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre-header-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sobre-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sobre-header-container {
+        padding: 15px;
+    }
+
+    .sobre-nav {
+        gap: 13px;
+    }
+
+    .sobre-nav a {
+        font-size: 12px;
+    }
+
+    .sobre-hero {
+        padding: 60px 20px;
+    }
+
+    .sobre-secao,
+    .sobre-objetivo,
+    .sobre-metodologia {
+        padding: 50px 18px;
+    }
+
+    .sobre-titulo h2 {
+        font-size: 24px;
+    }
+
+    .sobre-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .objetivo-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .sobre-texto-card,
+    .metodologia-conteudo {
+        padding: 22px;
+    }
+
+    .sobre-footer .sobre-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.sobre-page {
+    background-color: #f7faf7;
+    color: #202a24;
+}

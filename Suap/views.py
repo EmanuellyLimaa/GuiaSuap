@@ -400,3 +400,6 @@ def ajax_tutoriais(request):
         'partials/_lista_tutoriais.html',
         {'tutoriais': tutoriais_paginados}
     )
+
+def sobre(request):
+    return render(request, 'sobre.html')

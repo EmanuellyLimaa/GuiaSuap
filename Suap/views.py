@@ -1,14 +1,19 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login, logout, get_user_model
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.views.decorators.http import require_POST
-from .forms import CadastroForm, TutorialForm
-from .models import Tutorial, Comentario, Curtida
 from django.http import JsonResponse
 from django.db.models import Exists, OuterRef
+from django.core.paginator import Paginator
+
+from .forms import CadastroForm, TutorialForm
+from .models import Tutorial, Comentario, Curtida
+
 
 Usuario = get_user_model()
+
 
 # Página inicial
 def inicio(request):
@@ -39,7 +44,6 @@ def login(request):
         email = request.POST.get('email', '').strip().lower()
         senha = request.POST.get('senha', '')
 
-        # O cadastro utiliza o e-mail como username.
         usuario = authenticate(
             request,
             username=email,
@@ -68,7 +72,6 @@ def login_administrador(request):
         email = request.POST.get('email', '').strip()
         senha = request.POST.get('senha', '')
 
-        # Procura contas administrativas com esse e-mail.
         usuarios = Usuario.objects.filter(
             email__iexact=email,
             is_staff=True,
@@ -77,7 +80,6 @@ def login_administrador(request):
 
         usuario = None
 
-        # Tenta autenticar cada conta encontrada.
         for candidato in usuarios:
             usuario = authenticate(
                 request,
@@ -133,6 +135,7 @@ def gerenciar_tutoriais(request):
         {'tutoriais': tutoriais}
     )
 
+
 # Cadastrar um tutorial com arquivo de vídeo
 @somente_administrador
 def criar_tutoriais(request):
@@ -157,6 +160,7 @@ def criar_tutoriais(request):
             'titulo_pagina': 'Cadastrar tutorial',
         }
     )
+
 
 # Editar um tutorial existente
 @somente_administrador
@@ -189,6 +193,7 @@ def editar_tutorial(request, pk):
         }
     )
 
+
 # Excluir um tutorial
 @somente_administrador
 def excluir_tutorial(request, pk):
@@ -208,28 +213,15 @@ def excluir_tutorial(request, pk):
         {'tutorial': tutorial}
     )
 
+
 # Página de tutoriais para os alunos
 @login_required
 def tutoriais(request):
     if request.user.is_staff:
         return redirect('gerenciar_tutoriais')
 
-    tutoriais_publicados = Tutorial.objects.filter(
-        publicado=True
-    ).annotate(
-        usuario_curtiu=Exists(
-            Curtida.objects.filter(
-                tutorial=OuterRef('pk'),
-                usuario=request.user
-            )
-        )
-    )
+    return render(request, 'tutoriais.html')
 
-    return render(
-        request,
-        'tutoriais.html',
-        {'tutoriais': tutoriais_publicados}
-    )
 
 # Página base, caso seja utilizada em outras partes do projeto
 def base(request):
@@ -246,15 +238,25 @@ def aluno_ativo(user):
 @require_POST
 def adicionar_comentario(request):
     if not aluno_ativo(request.user):
-        return JsonResponse({'erro': 'Apenas alunos podem comentar.'}, status=403)
+        return JsonResponse(
+            {'erro': 'Apenas alunos podem comentar.'},
+            status=403
+        )
 
     tutorial_id = request.POST.get('tutorial_id')
     texto = request.POST.get('texto', '').strip()
 
     if not texto:
-        return JsonResponse({'erro': 'Digite um comentário.'}, status=400)
+        return JsonResponse(
+            {'erro': 'Digite um comentário.'},
+            status=400
+        )
 
-    tutorial = get_object_or_404(Tutorial, id=tutorial_id, publicado=True)
+    tutorial = get_object_or_404(
+        Tutorial,
+        id=tutorial_id,
+        publicado=True
+    )
 
     comentario = Comentario.objects.create(
         usuario=request.user,
@@ -277,13 +279,19 @@ def adicionar_comentario(request):
 @require_POST
 def editar_comentario(request):
     if not aluno_ativo(request.user):
-        return JsonResponse({'erro': 'Acesso não permitido.'}, status=403)
+        return JsonResponse(
+            {'erro': 'Acesso não permitido.'},
+            status=403
+        )
 
     comentario_id = request.POST.get('comentario_id')
     texto = request.POST.get('texto', '').strip()
 
     if not texto:
-        return JsonResponse({'erro': 'O comentário não pode ficar vazio.'}, status=400)
+        return JsonResponse(
+            {'erro': 'O comentário não pode ficar vazio.'},
+            status=400
+        )
 
     comentario = get_object_or_404(
         Comentario,
@@ -305,7 +313,10 @@ def editar_comentario(request):
 @require_POST
 def excluir_comentario(request):
     if not aluno_ativo(request.user):
-        return JsonResponse({'erro': 'Acesso não permitido.'}, status=403)
+        return JsonResponse(
+            {'erro': 'Acesso não permitido.'},
+            status=403
+        )
 
     comentario_id = request.POST.get('comentario_id')
 
@@ -329,10 +340,18 @@ def excluir_comentario(request):
 @require_POST
 def alternar_curtida(request):
     if not aluno_ativo(request.user):
-        return JsonResponse({'erro': 'Apenas alunos podem curtir.'}, status=403)
+        return JsonResponse(
+            {'erro': 'Apenas alunos podem curtir.'},
+            status=403
+        )
 
     tutorial_id = request.POST.get('tutorial_id')
-    tutorial = get_object_or_404(Tutorial, id=tutorial_id, publicado=True)
+
+    tutorial = get_object_or_404(
+        Tutorial,
+        id=tutorial_id,
+        publicado=True
+    )
 
     curtida, criada = Curtida.objects.get_or_create(
         usuario=request.user,
@@ -350,3 +369,34 @@ def alternar_curtida(request):
         'curtiu': curtiu,
         'total': tutorial.curtidas.count()
     })
+
+
+# Carregar tutoriais por AJAX com paginação
+@login_required
+def ajax_tutoriais(request):
+    if request.user.is_staff:
+        return redirect('gerenciar_tutoriais')
+
+    tutoriais_publicados = Tutorial.objects.filter(
+        publicado=True
+    ).annotate(
+        usuario_curtiu=Exists(
+            Curtida.objects.filter(
+                tutorial=OuterRef('pk'),
+                usuario=request.user
+            )
+        )
+    )
+
+    # Organizar os tutoriais em páginas de seis itens
+    paginator = Paginator(tutoriais_publicados, 6)
+
+    numero_da_pagina = request.GET.get('p')
+
+    tutoriais_paginados = paginator.get_page(numero_da_pagina)
+
+    return render(
+        request,
+        'partials/_lista_tutoriais.html',
+        {'tutoriais': tutoriais_paginados}
+    )

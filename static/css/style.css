@@ -1,7 +1,4 @@
-
-/* =====================================================
-   1. CONFIGURAÇÕES GERAIS
-===================================================== */
+/* 1. CONFIGURAÇÕES GERAIS */
 
 :root {
     --verde: #087a2d;
@@ -1626,5 +1623,157 @@ body.pagina-tutoriais {
     *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
+    }
+}
+
+
+/* ==========================================
+   LOGIN DOS USUÁRIOS E ADMINISTRADOR
+   ========================================== */
+
+/* Estrutura geral */
+.login-page,
+.login-admin-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eaf5ec, #f7faf7);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Cartão de login */
+.login-page .login-container,
+.login-admin-page .login-container,
+.login-page .login-box,
+.login-admin-page .login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* Logo */
+.login-page img,
+.login-admin-page img {
+    display: block;
+    max-width: 150px;
+    max-height: 110px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+/* Títulos */
+.login-page h1,
+.login-page h2,
+.login-admin-page h1,
+.login-admin-page h2 {
+    color: #075b25;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Textos */
+.login-page p,
+.login-admin-page p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Labels */
+.login-page label,
+.login-admin-page label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Campos */
+.login-page input,
+.login-admin-page input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d5ded7;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-page input:focus,
+.login-admin-page input:focus {
+    border-color: #087a2d;
+    box-shadow: 0 0 0 3px rgba(8, 122, 45, 0.12);
+}
+
+/* Botões */
+.login-page button,
+.login-page input[type="submit"],
+.login-admin-page button,
+.login-admin-page input[type="submit"] {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #087a2d;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-page button:hover,
+.login-page input[type="submit"]:hover,
+.login-admin-page button:hover,
+.login-admin-page input[type="submit"]:hover {
+    background: #075b25;
+    transform: translateY(-1px);
+}
+
+/* Links */
+.login-page a,
+.login-admin-page a {
+    color: #087a2d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-page a:hover,
+.login-admin-page a:hover {
+    text-decoration: underline;
+}
+
+/* Mensagens */
+.login-page .errorlist,
+.login-admin-page .errorlist,
+.login-page .alert,
+.login-admin-page .alert {
+    color: #b42318;
+    background: #fff0ef;
+    padding: 10px;
+    border-radius: 7px;
+    list-style: none;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .login-page,
+    .login-admin-page {
+        padding: 18px 12px;
+    }
+
+    .login-page .login-container,
+    .login-admin-page .login-container,
+    .login-page .login-box,
+    .login-admin-page .login-box {
+        padding: 30px 22px;
     }
 }

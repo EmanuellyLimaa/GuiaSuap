@@ -1,4 +1,8 @@
-/* ---------- 1. Configurações gerais ---------- */
+
+/* =====================================================
+   1. CONFIGURAÇÕES GERAIS
+===================================================== */
+
 :root {
     --verde: #087a2d;
     --verde-escuro: #075b25;
@@ -9,6 +13,8 @@
     --texto: #202a24;
     --texto-suave: #59635b;
     --borda: #dfe4df;
+    --sombra: 0 8px 25px rgba(20, 60, 38, .07);
+    --sombra-hover: 0 14px 30px rgba(20, 60, 38, .12);
     --largura: 1160px;
 }
 
@@ -36,14 +42,25 @@ a {
     text-decoration: none;
 }
 
-/* ---------- 2. Página inicial ---------- */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   2. PÁGINA INICIAL
+===================================================== */
 
 body.inicio-page {
-    display: block;
-    width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
-    overflow-y: auto;
     background: var(--branco);
 }
 
@@ -54,21 +71,24 @@ body.inicio-page {
     top: 0;
     z-index: 100;
     width: 100%;
-    padding: 10px 0;
-    background: rgba(255, 255, 255, 0.97);
+    padding: 0;
+    background: rgba(255, 255, 255, .97);
     border-bottom: 1px solid var(--borda);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
 }
 
-.inicio-header .inicio-container {
+.inicio-header .inicio-container,
+.inicio-header-conteudo {
     width: min(var(--largura), calc(100% - 40px));
-    min-height: 65px;
+    min-height: 82px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
 }
+
+/* Logo */
 
 .inicio-logo {
     display: flex;
@@ -92,7 +112,7 @@ body.inicio-page {
     color: var(--verde);
 }
 
-/* Menu */
+/* Navegação */
 
 .inicio-nav {
     display: flex;
@@ -125,14 +145,13 @@ body.inicio-page {
     background: var(--verde-escuro);
 }
 
-/* Primeira seção */
+/* Apresentação principal */
 
 .inicio-hero {
     width: 100%;
     min-height: 75vh;
     margin: 0;
     padding: 65px 0;
-    display: block;
     scroll-margin-top: 90px;
 }
 
@@ -140,18 +159,19 @@ body.inicio-page {
     width: min(var(--largura), calc(100% - 40px));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
     align-items: center;
     gap: 65px;
 }
 
 .inicio-texto {
     width: 100%;
+    min-width: 0;
 }
 
 .inicio-texto .etiqueta {
     display: inline-block;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
     padding: 7px 14px;
     color: var(--verde-escuro);
     background: var(--verde-claro);
@@ -162,48 +182,57 @@ body.inicio-page {
 }
 
 .inicio-texto h2 {
-    max-width: 690px;
-    margin-bottom: 22px;
-    font-size: clamp(2.5rem, 5vw, 4.2rem);
-    line-height: 1.1;
+    max-width: 650px;
+    margin: 20px 0;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.12;
     letter-spacing: -1.5px;
 }
 
 .inicio-texto h2 span {
+    display: block;
     color: var(--verde);
 }
 
 .inicio-texto p {
-    max-width: 590px;
+    max-width: 580px;
     margin-bottom: 28px;
     color: var(--texto-suave);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     line-height: 1.8;
 }
 
+/* Botões da página inicial */
+
 .inicio-botoes {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 13px;
+    gap: 14px;
+    margin-top: 25px;
 }
 
-.inicio-botoes a {
+.inicio-botoes a,
+.inicio-chamada .botao-cadastro {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 48px;
-    padding: 12px 21px;
-    border-radius: 10px;
+    padding: 12px 22px;
+    border-radius: 11px;
     font-weight: 700;
     transition: .2s ease;
 }
 
-.inicio-botoes .botao-cadastro {
+.inicio-botoes .botao-cadastro,
+.inicio-chamada .botao-cadastro {
     color: var(--branco);
     background: var(--verde);
 }
 
-.inicio-botoes .botao-cadastro:hover {
+.inicio-botoes .botao-cadastro:hover,
+.inicio-chamada .botao-cadastro:hover {
+    color: var(--branco);
     background: var(--verde-escuro);
     transform: translateY(-2px);
 }
@@ -218,32 +247,39 @@ body.inicio-page {
     background: var(--verde-claro);
 }
 
-/* Imagem */
+/* Imagem principal */
 
 .inicio-imagem {
     display: grid;
     place-items: center;
-    min-height: 330px;
-    padding: 25px;
-    border-radius: 45% 55% 55% 45%;
-    background: radial-gradient(circle, #e6f7eb, #f7faf7 70%);
+    width: 100%;
+    min-height: 350px;
+    padding: 35px;
+    border-radius: 35px;
+    background: radial-gradient(
+        circle at center,
+        #dff3e5 0%,
+        #eff8f1 55%,
+        #ffffff 100%
+    );
 }
 
 .inicio-imagem img {
-    width: min(100%, 390px);
-    max-height: 390px;
+    width: min(100%, 380px);
+    max-height: 380px;
     object-fit: contain;
     filter: drop-shadow(0 14px 22px rgba(12, 88, 43, .10));
 }
 
 
-/* ---------- 3. Sobre o projeto ---------- */
+/* =====================================================
+   3. SEÇÃO DE BENEFÍCIOS DA PÁGINA INICIAL
+===================================================== */
 
 .inicio-beneficios {
-    display: block;
     width: 100%;
     margin: 0;
-    padding: 75px 0;
+    padding: 65px 0 75px;
     background: var(--verde-suave);
     scroll-margin-top: 90px;
 }
@@ -254,49 +290,54 @@ body.inicio-page {
 }
 
 .secao-titulo {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     text-align: center;
     font-size: clamp(1.8rem, 3vw, 2.3rem);
 }
 
 .secao-descricao {
     max-width: 650px;
-    margin: 0 auto 38px;
+    margin: 0 auto 35px;
     color: var(--texto-suave);
     text-align: center;
+    line-height: 1.7;
 }
 
 .beneficios-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
 }
 
 .beneficio-card {
+    min-width: 0;
+    min-height: 210px;
     padding: 30px;
+    border: 1px solid #e0ebe3;
+    border-radius: 18px;
     background: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: 17px;
-    box-shadow: 0 8px 25px rgba(20, 60, 38, .05);
+    box-shadow: var(--sombra);
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .beneficio-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(20, 60, 38, .10);
+    box-shadow: var(--sombra-hover);
 }
 
 .beneficio-icone {
     display: grid;
+    place-items: center;
     width: 48px;
     height: 48px;
     margin-bottom: 18px;
-    place-items: center;
-    color: var(--verde-escuro);
-    background: var(--verde-claro);
-    border-radius: 13px;
+    border-radius: 14px;
+    color: var(--verde);
+    background: #eaf7ef;
     font-size: 1.4rem;
-    font-weight: bold;
+    font-weight: 800;
 }
 
 .beneficio-card h3 {
@@ -304,18 +345,20 @@ body.inicio-page {
 }
 
 .beneficio-card p {
-    margin-bottom: 0;
+    margin: 0;
     color: var(--texto-suave);
     line-height: 1.7;
 }
 
 
-/* ---------- 4. Chamada para cadastro e rodapé ---------- */
+/* =====================================================
+   4. CHAMADA FINAL E RODAPÉ DA PÁGINA INICIAL
+===================================================== */
 
 .inicio-chamada {
-    padding: 65px 20px;
+    padding: 60px 20px;
     text-align: center;
-    background: var(--branco);
+    background: #eaf7ef;
 }
 
 .inicio-chamada h2 {
@@ -325,19 +368,7 @@ body.inicio-page {
 .inicio-chamada p {
     margin-bottom: 25px;
     color: var(--texto-suave);
-}
-
-.inicio-chamada .botao-cadastro {
-    display: inline-flex;
-    padding: 13px 25px;
-    color: var(--branco);
-    background: var(--verde);
-    border-radius: 10px;
-    font-weight: 700;
-}
-
-.inicio-chamada .botao-cadastro:hover {
-    background: var(--verde-escuro);
+    line-height: 1.7;
 }
 
 .inicio-footer {
@@ -366,20 +397,28 @@ body.inicio-page {
 }
 
 
-/* ---------- 5. Cadastro ---------- */
+/* =====================================================
+   5. CADASTRO
+   Mantém as classes do HTML existente.
+===================================================== */
 
-body.paginas-cadastro {
+body:has(.paginas-cadastro) {
     min-height: 100vh;
     overflow-x: hidden;
     background: var(--fundo);
 }
 
-/* Cartões de cadastro */
+.paginas-cadastro {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    padding: 1px 0;
+}
 
 .cadastro-container,
 .cadastro-layout,
 .formulario-autenticacao {
-    width: min(100% - 36px, 760px);
+    width: min(calc(100% - 36px), 760px);
     margin: 40px auto;
     padding: clamp(24px, 5vw, 42px);
     background: var(--branco);
@@ -441,6 +480,7 @@ body.paginas-cadastro {
     border: 0;
     border-radius: 10px;
     font-weight: 700;
+    transition: .2s ease;
 }
 
 .cadastro-container button[type="submit"]:hover,
@@ -450,717 +490,67 @@ body.paginas-cadastro {
 
 .cadastro-container .errorlist,
 .cadastro-layout .errorlist {
+    padding: 0;
     color: #c62828;
     list-style: none;
-    padding: 0;
 }
 
-
-/* ---------- 6. Tutoriais ---------- */
-
-body.pagina-tutoriais {
-    min-height: 100vh;
-    overflow-x: hidden;
-    background: var(--fundo);
-}
-
-.cabecalho {
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    padding: 15px 20px;
-    background: var(--branco);
-    border-bottom: 1px solid var(--borda);
-}
-
-.cabecalho .logo {
-    margin: 0;
-}
-
-.cabecalho nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.cabecalho nav a {
-    padding: 9px 13px;
-    color: var(--texto);
-    border-radius: 8px;
-    font-weight: 600;
-}
-
-.cabecalho nav a:hover {
-    color: var(--verde-escuro);
-    background: var(--verde-claro);
-}
-
-.tutoriais-container {
-    width: min(var(--largura), calc(100% - 40px));
-    min-height: 65vh;
-    margin: 0 auto;
-    padding: 45px 0 60px;
-}
-
-.introducao-tutoriais {
-    margin-bottom: 35px;
+.cadastro-container .logo {
+    margin-bottom: 25px;
     text-align: center;
 }
 
-.introducao-tutoriais h2 {
-    margin-bottom: 12px;
-    color: var(--verde-escuro);
+.cadastro-container .logo h1 {
+    margin-bottom: 5px;
 }
 
-.introducao-tutoriais p {
-    max-width: 650px;
-    margin: 0 auto;
+.cadastro-container .logo span {
+    color: var(--verde);
+}
+
+.cadastro-container .logo p,
+.cadastro-container .descricao {
     color: var(--texto-suave);
 }
 
-/* Barra de pesquisa centralizada */
-
-.lista-tutoriais {
-    display: block;
-    width: 100%;
-    margin: 30px auto;
-}
-
-.busca-tutoriais {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: 0 auto 35px;
-}
-
-#buscar-tutorial {
-    display: block;
-    width: min(100%, 550px);
-    min-height: 50px;
-    padding: 13px 18px;
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-    background: var(--branco);
-    font-size: 16px;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, .04);
-}
-
-#buscar-tutorial:focus {
-    outline: none;
-    border-color: var(--verde);
-    box-shadow: 0 0 0 3px rgba(8, 122, 45, .10);
-}
-
-/* Cartões carregados por AJAX */
-
-#lista-tutoriais {
+.cadastro-container .campo {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 6px;
 }
 
-.card-tutorial {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 100%;
-    padding: clamp(20px, 4vw, 30px);
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: 17px;
-    box-shadow: 0 8px 25px rgba(20, 60, 38, .05);
-}
-
-.card-tutorial h2 {
-    margin-bottom: 0;
-    color: var(--verde-escuro);
-    font-size: 1.3rem;
-}
-
-.card-tutorial > p {
+.cadastro-container .ajuda-foto {
+    margin: 0;
     color: var(--texto-suave);
+    font-size: .9rem;
 }
 
-.card-tutorial video {
-    display: block;
-    width: 100%;
-    max-height: 520px;
-    border-radius: 12px;
-    background: #111;
+.cadastro-container .login-link {
+    margin-top: 22px;
+    text-align: center;
 }
 
-/* Curtidas */
-
-.form-curtida {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.botao-curtir {
-    width: auto;
-    min-height: 40px;
-    padding: 9px 16px;
-    color: var(--verde-escuro);
-    background: var(--verde-claro);
-    border: 1px solid var(--borda);
-    border-radius: 9px;
+.cadastro-container .login-link a {
+    color: var(--verde);
     font-weight: 700;
 }
 
-.botao-curtir.curtido {
-    color: var(--branco);
-    background: var(--verde);
-}
-
-/* Comentários */
-
-.form-comentario {
-    display: grid;
-    gap: 12px;
-    width: 100%;
-}
-
-.form-comentario textarea {
-    width: 100%;
-    min-height: 95px;
-    padding: 13px;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    resize: vertical;
-}
-
-.form-comentario button {
-    justify-self: start;
-}
-
-.lista-comentarios {
-    display: grid;
-    gap: 12px;
-}
-
-.comentario {
-    padding: 15px;
-    background: var(--verde-suave);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-}
-
-.comentario p {
-    margin: 8px 0;
-    overflow-wrap: anywhere;
-}
-
-.acoes-comentario {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-}
-
-/* Paginação */
-
-.paginacao {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 30px auto;
-}
-
-.link-paginacao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 40px;
-    padding: 9px 15px;
-    color: var(--verde-escuro);
-    background: var(--branco);
-    border: 1px solid var(--borda);
+.cadastro-container .mensagem,
+.cadastro-container .erros {
+    margin: 12px 0;
+    padding: 12px;
     border-radius: 9px;
-    font-weight: 600;
+    background: var(--verde-claro);
 }
 
-.link-paginacao:hover,
-.link-paginacao.pagina-atual {
-    color: var(--branco);
-    background: var(--verde);
-    border-color: var(--verde);
+.cadastro-container .erros,
+.cadastro-container .errorlist {
+    color: #c62828;
 }
-
-.sem-tutoriais {
-    padding: 35px;
-    text-align: center;
-    background: var(--branco);
-    border: 1px dashed var(--borda);
-    border-radius: 15px;
-}
-
-#nenhum-tutorial {
-    margin: 20px auto;
-    color: var(--texto-suave);
-    text-align: center;
-}
-
-.voltar-inicio {
-    margin: 35px 0;
-    text-align: center;
-}
-
-.rodape {
-    padding: 25px 20px;
-    color: var(--texto-suave);
-    background: var(--branco);
-    border-top: 1px solid var(--borda);
-    text-align: center;
-}
-
-.rodape p {
-    margin: 5px 0;
-}
-
-/* Carregamento AJAX */
-
-.carregando {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 30px;
-}
-
-.spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid #ddd;
-    border-top: 4px solid var(--verde);
-    border-radius: 50%;
-    animation: girar .8s linear infinite;
-}
-
-@keyframes girar {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-
-/* ---------- 7. Responsividade ---------- */
-
-@media (max-width: 900px) {
-
-    .inicio-hero-conteudo {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        text-align: center;
-    }
-
-    .inicio-texto p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .inicio-botoes {
-        justify-content: center;
-    }
-
-    .inicio-imagem {
-        width: min(100%, 480px);
-        min-height: 250px;
-        margin: 0 auto;
-    }
-
-    .beneficios-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-
-    html {
-        scroll-padding-top: 15px;
-    }
-
-    .inicio-header .inicio-container {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .inicio-nav {
-        justify-content: center;
-        width: 100%;
-        gap: 5px;
-    }
-
-    .inicio-nav a {
-        padding: 8px 10px;
-        font-size: .88rem;
-    }
-
-    .inicio-hero {
-        min-height: auto;
-        padding: 45px 0;
-    }
-
-    .inicio-hero-conteudo {
-        width: calc(100% - 30px);
-    }
-
-    .inicio-texto h2 {
-        font-size: clamp(2.2rem, 10vw, 3rem);
-    }
-
-    .inicio-imagem {
-        min-height: 210px;
-        padding: 15px;
-    }
-
-    .inicio-beneficios {
-        padding: 45px 0;
-    }
-
-    .beneficios-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .inicio-footer .inicio-container {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .tutoriais-container {
-        width: calc(100% - 28px);
-        padding-top: 30px;
-    }
-
-    .cabecalho {
-        padding: 15px;
-    }
-
-    .cabecalho nav {
-        justify-content: center;
-    }
-
-    .card-tutorial {
-        padding: 20px;
-    }
-
-    .cadastro-container,
-    .cadastro-layout,
-    .formulario-autenticacao {
-        width: calc(100% - 28px);
-        padding: 24px 18px;
-    }
-
-    .form-comentario button {
-        width: 100%;
-    }
-}
-
-
-/* ---------- 8. Acessibilidade ---------- */
-
-:focus-visible {
-    outline: 3px solid rgba(8, 122, 45, .4);
-    outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-/* Cadastro - destaque para a área da logo */
-.cadastro-lado-esquerdo {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(
-            circle at 15% 15%,
-            rgba(22, 132, 71, 0.18),
-            transparent 35%
-        ),
-        linear-gradient(
-            145deg,
-            #e0f2e5 0%,
-            #f0f8f1 50%,
-            #ffffff 100%
-        );
-}
-
-/* Detalhe decorativo no fundo */
-.cadastro-lado-esquerdo::before {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    top: -100px;
-    right: -100px;
-    border-radius: 50%;
-    background: rgba(22, 132, 71, 0.10);
-}
-
-/* Logo em destaque */
-.cadastro-lado-esquerdo .brand {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 340px;
-    min-height: 230px;
-    margin: 0 auto 25px;
-    padding: 25px;
-    border: 1px solid rgba(22, 132, 71, 0.15);
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 12px 35px rgba(22, 70, 42, 0.10);
-}
-
-.cadastro-lado-esquerdo .brand img {
-    width: 100%;
-    max-height: 200px;
-    object-fit: contain;
-}
-
-/* Textos acima do fundo */
-.cadastro-lado-esquerdo h1,
-.cadastro-lado-esquerdo p,
-.cadastro-lado-esquerdo .cadastro-beneficios {
-    position: relative;
-    z-index: 1;
-}
-
-/* Ajuste para celular */
-@media (max-width: 900px) {
-    .cadastro-lado-esquerdo .brand {
-        min-height: 170px;
-    }
-
-    .cadastro-lado-esquerdo .brand img {
-        max-height: 145px;
-    }
-}
-
 
 
 /* =====================================================
-   AJUSTES FINAIS DE LAYOUT - GUIASUAP
-   ===================================================== */
-
-
-/* ---------- PÁGINA INICIAL ---------- */
-
-body.inicio-page {
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    background: #ffffff;
-}
-
-.inicio-header {
-    width: 100%;
-    padding: 0;
-}
-
-.inicio-header-conteudo {
-    min-height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.inicio-hero {
-    width: 100%;
-    margin: 0;
-    padding: 65px 0;
-    display: block;
-}
-
-.inicio-hero-conteudo {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
-    align-items: center;
-    gap: 65px;
-}
-
-.inicio-texto {
-    min-width: 0;
-}
-
-.inicio-texto h2 {
-    max-width: 650px;
-    margin: 20px 0;
-    font-size: clamp(2.3rem, 5vw, 4rem);
-    line-height: 1.12;
-    letter-spacing: -1.5px;
-}
-
-.inicio-texto h2 span {
-    display: block;
-    color: var(--verde);
-}
-
-.inicio-texto p {
-    max-width: 580px;
-    color: var(--texto-suave);
-    font-size: 1.08rem;
-    line-height: 1.8;
-}
-
-.inicio-imagem {
-    width: 100%;
-    min-height: 350px;
-    display: grid;
-    place-items: center;
-    padding: 35px;
-    border-radius: 35px;
-    background:
-        radial-gradient(circle at center, #dff3e5 0%, #eff8f1 55%, #ffffff 100%);
-}
-
-.inicio-imagem img {
-    width: min(100%, 380px);
-    max-height: 380px;
-    object-fit: contain;
-}
-
-.inicio-botoes {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 25px;
-}
-
-.inicio-botoes a,
-.inicio-chamada a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 22px;
-    border-radius: 11px;
-    font-weight: 700;
-}
-
-.inicio-botoes .botao-cadastro,
-.inicio-chamada .botao-cadastro {
-    color: #ffffff;
-    background: var(--verde);
-}
-
-.inicio-botoes .botao-secundario {
-    color: var(--verde-escuro);
-    border: 1px solid var(--borda);
-    background: #ffffff;
-}
-
-
-/* ---------- BENEFÍCIOS ---------- */
-
-.inicio-beneficios {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 65px 0 75px;
-    background: #f5faf6;
-}
-
-.secao-titulo {
-    margin-bottom: 12px;
-    text-align: center;
-}
-
-.secao-descricao {
-    max-width: 650px;
-    margin: 0 auto 35px;
-    color: var(--texto-suave);
-    text-align: center;
-}
-
-.beneficios-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 24px;
-    width: 100%;
-}
-
-.beneficio-card {
-    min-width: 0;
-    min-height: 210px;
-    padding: 30px;
-    border: 1px solid #e0ebe3;
-    border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 8px 25px rgba(20, 60, 38, .06);
-}
-
-.beneficio-icone {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    margin-bottom: 18px;
-    border-radius: 14px;
-    color: var(--verde);
-    background: #eaf7ef;
-    font-size: 1.4rem;
-    font-weight: 800;
-}
-
-.beneficio-card h3 {
-    margin-bottom: 12px;
-}
-
-.beneficio-card p {
-    margin: 0;
-    color: var(--texto-suave);
-    line-height: 1.7;
-}
-
-
-/* ---------- CHAMADA FINAL ---------- */
-
-.inicio-chamada {
-    padding: 60px 20px;
-    text-align: center;
-    background: #eaf7ef;
-}
-
-.inicio-chamada p {
-    margin-bottom: 25px;
-    color: var(--texto-suave);
-}
-
-.inicio-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-}
-
-.inicio-footer a {
-    font-weight: 600;
-}
-
-
-/* ---------- PÁGINA DE TUTORIAIS ---------- */
+   6. PÁGINA DE TUTORIAIS
+===================================================== */
 
 body.pagina-tutoriais {
     min-height: 100vh;
@@ -1168,16 +558,22 @@ body.pagina-tutoriais {
     background: #f5f8f6;
 }
 
+/* Cabeçalho padronizado com a página inicial */
+
 .pagina-tutoriais .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     width: 100%;
-    min-height: 85px;
-    padding: 12px max(20px, calc((100% - 1160px) / 2));
+    min-height: 82px;
+    padding: 12px max(20px, calc((100% - var(--largura)) / 2));
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
-    background: #ffffff;
+    background: rgba(255, 255, 255, .97);
     border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
 }
 
 .pagina-tutoriais .logo {
@@ -1187,7 +583,8 @@ body.pagina-tutoriais {
 
 .pagina-tutoriais .logo h1 {
     margin: 0;
-    font-size: 1.8rem;
+    color: var(--texto);
+    font-size: 1.7rem;
 }
 
 .pagina-tutoriais .logo span {
@@ -1203,14 +600,17 @@ body.pagina-tutoriais {
 .pagina-tutoriais .cabecalho nav {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .pagina-tutoriais .cabecalho nav a {
-    padding: 9px 14px;
-    border-radius: 9px;
+    padding: 10px 14px;
     color: var(--texto);
+    border-radius: 9px;
     font-weight: 600;
+    transition: .2s ease;
 }
 
 .pagina-tutoriais .cabecalho nav a:hover {
@@ -1218,8 +618,11 @@ body.pagina-tutoriais {
     background: var(--verde-claro);
 }
 
+/* Conteúdo */
+
 .tutoriais-container {
     width: min(1100px, calc(100% - 40px));
+    min-height: 65vh;
     margin: 0 auto;
     padding: 45px 0 60px;
 }
@@ -1232,51 +635,53 @@ body.pagina-tutoriais {
 
 .introducao-tutoriais h2 {
     margin: 15px 0;
+    color: var(--verde-escuro);
     font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
 .introducao-tutoriais p {
     color: var(--texto-suave);
     font-size: 1.05rem;
+    line-height: 1.7;
 }
 
-
-/* ---------- BARRA DE PESQUISA ---------- */
+/* Barra de pesquisa */
 
 .busca-tutoriais {
     display: flex;
+    align-items: center;
     justify-content: center;
     width: 100%;
-    margin: 0 auto 35px;
+    margin: 25px auto 38px;
+    padding: 0 15px;
 }
 
-.busca-tutoriais input {
+.busca-tutoriais input,
+#buscar-tutorial {
     display: block;
     width: min(100%, 620px);
-    min-height: 54px;
-    padding: 13px 20px;
+    height: 54px;
+    padding: 0 20px;
+    color: var(--texto);
     border: 1px solid #dce5df;
-    border-radius: 14px;
+    border-radius: 13px;
     outline: none;
-    background: #ffffff;
+    background: var(--branco);
+    font-size: 16px;
     box-shadow: 0 5px 18px rgba(20, 60, 38, .05);
+    transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-.busca-tutoriais input:focus {
+.busca-tutoriais input:focus,
+#buscar-tutorial:focus {
     border-color: var(--verde);
-    box-shadow: 0 0 0 3px rgba(22, 132, 71, .10);
+    box-shadow: 0 0 0 3px rgba(8, 122, 45, .12);
 }
 
-#nenhum-tutorial {
-    margin: 20px 0;
-    color: var(--texto-suave);
-    text-align: center;
-}
+/* Lista dos vídeos */
 
-
-/* ---------- LISTA E CARTÕES ---------- */
-
-.lista-tutoriais {
+.lista-tutoriais,
+#lista-tutoriais {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 25px;
@@ -1284,65 +689,100 @@ body.pagina-tutoriais {
     margin: 0 auto;
 }
 
-.card-tutorial {
+/* Cards */
+
+.card-tutorial,
+.tutorial-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     width: 100%;
     min-width: 0;
     padding: 28px;
     border: 1px solid #e0e8e2;
     border-radius: 18px;
-    background: #ffffff;
-    box-shadow: 0 8px 25px rgba(20, 60, 38, .06);
+    background: var(--branco);
+    box-shadow: var(--sombra);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.card-tutorial h2 {
-    margin-bottom: 12px;
+.card-tutorial:hover,
+.tutorial-card:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+.card-tutorial[hidden],
+.tutorial-card[hidden] {
+    display: none !important;
+}
+
+.card-tutorial h2,
+.tutorial-card h2 {
+    margin: 0 0 8px;
+    color: var(--verde-escuro);
     font-size: 1.5rem;
+    line-height: 1.4;
 }
 
-.card-tutorial > p {
+.card-tutorial > p,
+.tutorial-card > p {
+    margin: 0;
     color: var(--texto-suave);
     line-height: 1.7;
 }
 
-.card-tutorial video {
+/* Vídeos */
+
+.card-tutorial video,
+.tutorial-card video {
     display: block;
     width: 100%;
     max-height: 520px;
-    margin: 20px auto;
-    border-radius: 12px;
+    margin: 12px auto;
+    border-radius: 13px;
     background: #111111;
     object-fit: contain;
 }
 
-.card-tutorial[hidden] {
-    display: none !important;
-}
-
-
-/* ---------- CURTIDAS ---------- */
+/* Área de interação */
 
 .interacao-tutorial {
-    margin: 18px 0 25px;
+    margin: 10px 0 15px;
+    padding: 15px 0;
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
 }
+
+/* Curtidas */
 
 .form-curtida {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
 .botao-curtir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 42px;
     padding: 9px 17px;
+    color: var(--verde);
+    background: var(--branco);
     border: 1px solid var(--verde);
     border-radius: 10px;
-    color: var(--verde);
-    background: #ffffff;
     font-weight: 700;
+    transition: .2s ease;
+}
+
+.botao-curtir:hover {
+    color: var(--branco);
+    background: var(--verde);
 }
 
 .botao-curtir.curtido {
-    color: #ffffff;
+    color: var(--branco);
     background: var(--verde);
 }
 
@@ -1351,37 +791,62 @@ body.pagina-tutoriais {
     font-weight: 700;
 }
 
-
-/* ---------- COMENTÁRIOS ---------- */
+/* Área de comentários */
 
 .area-comentarios {
-    margin-top: 22px;
-    padding-top: 22px;
-    border-top: 1px solid var(--borda);
+    margin-top: 10px;
+    padding-top: 15px;
 }
 
 .area-comentarios h3 {
-    margin-bottom: 15px;
+    margin: 0 0 18px;
+    color: var(--verde-escuro);
+    font-size: 1.15rem;
 }
+
+/* Formulário de comentário */
 
 .form-comentario {
     display: grid;
     gap: 12px;
+    width: 100%;
 }
 
 .form-comentario textarea {
     width: 100%;
-    min-height: 90px;
+    min-height: 95px;
     padding: 13px;
-    resize: vertical;
+    color: var(--texto);
     border: 1px solid var(--borda);
     border-radius: 11px;
-    background: #ffffff;
+    background: #fcfdfc;
+    resize: vertical;
+    transition: .2s ease;
+}
+
+.form-comentario textarea:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(8, 122, 45, .10);
 }
 
 .form-comentario button {
     justify-self: start;
+    min-height: 40px;
+    padding: 10px 18px;
+    color: var(--branco);
+    background: var(--verde);
+    border: 0;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: .2s ease;
 }
+
+.form-comentario button:hover {
+    background: var(--verde-escuro);
+}
+
+/* Lista de comentários */
 
 .lista-comentarios {
     display: grid;
@@ -1402,33 +867,13 @@ body.pagina-tutoriais {
 
 .comentario p {
     margin: 8px 0;
+    color: var(--texto);
+    line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 .comentario small {
     color: var(--texto-suave);
-}
-
-.acoes-comentario {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-}
-
-.acoes-comentario button {
-    min-height: 34px;
-    padding: 6px 12px;
-    border-radius: 8px;
-}
-
-.botao-editar-comentario {
-    color: var(--verde-escuro);
-    background: var(--verde-claro);
-}
-
-.botao-excluir-comentario {
-    color: #ffffff;
-    background: #c62828;
 }
 
 .sem-comentarios,
@@ -1438,21 +883,57 @@ body.pagina-tutoriais {
 
 .sem-tutoriais {
     padding: 35px;
+    border: 1px dashed var(--borda);
     border-radius: 16px;
-    background: #ffffff;
+    background: var(--branco);
     text-align: center;
 }
 
+/* Botões de editar e excluir comentários */
 
-/* ---------- PAGINAÇÃO ---------- */
+.acoes-comentario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.acoes-comentario button {
+    min-height: 34px;
+    padding: 7px 13px;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.botao-editar-comentario {
+    color: var(--verde-escuro);
+    background: var(--verde-claro);
+}
+
+.botao-editar-comentario:hover {
+    background: #d6eadb;
+}
+
+.botao-excluir-comentario {
+    color: var(--branco);
+    background: #c62828;
+}
+
+.botao-excluir-comentario:hover {
+    background: #a51e1e;
+}
+
+/* Paginação */
 
 .paginacao {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 30px;
+    margin: 30px auto;
 }
 
 .link-paginacao {
@@ -1462,178 +943,100 @@ body.pagina-tutoriais {
     min-width: 42px;
     min-height: 40px;
     padding: 8px 13px;
+    color: var(--verde-escuro);
+    background: var(--branco);
     border: 1px solid var(--borda);
     border-radius: 9px;
-    color: var(--verde-escuro);
-    background: #ffffff;
+    font-weight: 600;
+    transition: .2s ease;
 }
 
+.link-paginacao:hover,
 .link-paginacao.pagina-atual {
-    color: #ffffff;
-    border-color: var(--verde);
+    color: var(--branco);
     background: var(--verde);
+    border-color: var(--verde);
 }
 
+/* Mensagem de nenhum resultado */
 
-/* ---------- CARREGAMENTO ---------- */
+#nenhum-tutorial {
+    margin: 20px 0;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+#nenhum-tutorial[hidden] {
+    display: none !important;
+}
+
+/* Carregamento AJAX */
 
 .carregando {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     padding: 35px;
     color: var(--texto-suave);
     text-align: center;
 }
 
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ddd;
+    border-top: 4px solid var(--verde);
+    border-radius: 50%;
+    animation: girar .8s linear infinite;
+}
 
-/* ---------- RODAPÉ E VOLTAR ---------- */
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Voltar ao início e rodapé */
 
 .voltar-inicio {
-    margin-top: 35px;
+    margin: 35px 0;
     text-align: center;
 }
 
 .voltar-inicio a {
+    color: var(--verde);
     font-weight: 700;
+}
+
+.voltar-inicio a:hover {
+    color: var(--verde-escuro);
 }
 
 .rodape {
     margin-top: 20px;
+    padding: 25px 20px;
+    color: var(--texto-suave);
+    background: var(--branco);
+    border-top: 1px solid var(--borda);
+    text-align: center;
+}
+
+.rodape p {
+    margin: 5px 0;
 }
 
 
-/* ---------- RESPONSIVIDADE ---------- */
-
-@media (max-width: 900px) {
-
-    .inicio-hero-conteudo {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .inicio-texto {
-        text-align: center;
-    }
-
-    .inicio-texto p {
-        margin-inline: auto;
-    }
-
-    .inicio-botoes {
-        justify-content: center;
-    }
-
-    .inicio-imagem {
-        min-height: 280px;
-    }
-
-    .beneficios-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    .inicio-header-conteudo {
-        flex-direction: column;
-        justify-content: center;
-        padding: 15px 0;
-    }
-
-    .inicio-nav {
-        justify-content: center;
-        gap: 5px;
-    }
-
-    .inicio-nav a {
-        font-size: .9rem;
-    }
-
-    .inicio-hero {
-        padding: 40px 0;
-    }
-
-    .inicio-texto h2 {
-        font-size: 2.3rem;
-    }
-
-    .inicio-imagem {
-        min-height: 220px;
-        padding: 20px;
-    }
-
-    .beneficios-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .beneficio-card {
-        min-height: auto;
-    }
-
-    .pagina-tutoriais .cabecalho {
-        flex-direction: column;
-        justify-content: center;
-        padding: 18px;
-    }
-
-    .pagina-tutoriais .logo {
-        text-align: center;
-    }
-
-    .tutoriais-container {
-        width: calc(100% - 28px);
-        padding-top: 30px;
-    }
-
-    .card-tutorial {
-        padding: 18px;
-    }
-
-    .card-tutorial video {
-        max-height: 300px;
-    }
-
-}
-
-
-/* Barra de pesquisa dos tutoriais */
-.busca-tutoriais {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin: 25px auto 35px;
-    padding: 0 15px;
-}
-
-.busca-tutoriais input {
-    display: block;
-    width: 100%;
-    max-width: 550px;
-    height: 52px;
-    padding: 0 20px;
-    border: 1px solid #dce5df;
-    border-radius: 12px;
-    background: #ffffff;
-    font-size: 16px;
-    outline: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.busca-tutoriais input:focus {
-    border-color: var(--verde);
-    box-shadow: 0 0 0 3px rgba(22, 132, 71, 0.12);
-}
-
-/* =========================================
-   PÁGINA SOBRE O PROJETO - GUIASUAP
-========================================= */
+/* =====================================================
+   7. PÁGINA SOBRE O PROJETO
+===================================================== */
 
 .sobre-page {
     min-height: 100vh;
-    background: var(--fundo);
-    color: var(--texto);
     overflow-x: hidden;
+    background: #f7faf7;
+    color: var(--texto);
 }
 
 /* Cabeçalho */
@@ -1645,21 +1048,22 @@ body.pagina-tutoriais {
 }
 
 .sobre-header-container {
-    max-width: var(--largura);
+    width: min(var(--largura), calc(100% - 40px));
     min-height: 85px;
     margin: 0 auto;
-    padding: 12px 25px;
+    padding: 12px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 25px;
 }
 
+/* Logo */
+
 .sobre-logo {
     display: flex;
     align-items: center;
     gap: 10px;
-    text-decoration: none;
     color: var(--verde-escuro);
     font-size: 23px;
     font-weight: 800;
@@ -1675,18 +1079,20 @@ body.pagina-tutoriais {
     color: var(--verde);
 }
 
+/* Navegação */
+
 .sobre-nav {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 28px;
 }
 
 .sobre-nav a {
     color: var(--texto);
-    text-decoration: none;
     font-size: 14px;
     font-weight: 600;
-    transition: color 0.2s;
+    transition: color .2s ease;
 }
 
 .sobre-nav a:hover,
@@ -1696,14 +1102,14 @@ body.pagina-tutoriais {
 
 .sobre-nav .sobre-botao {
     padding: 12px 20px;
-    border-radius: 8px;
-    background: var(--verde);
     color: var(--branco);
+    background: var(--verde);
+    border-radius: 8px;
 }
 
 .sobre-nav .sobre-botao:hover {
-    background: var(--verde-escuro);
     color: var(--branco);
+    background: var(--verde-escuro);
 }
 
 /* Apresentação */
@@ -1751,12 +1157,11 @@ body.pagina-tutoriais {
 .sobre-cta {
     display: inline-block;
     padding: 14px 25px;
-    border-radius: 9px;
-    background: var(--verde);
     color: var(--branco);
-    text-decoration: none;
+    background: var(--verde);
+    border-radius: 9px;
     font-weight: 700;
-    transition: background 0.2s;
+    transition: background .2s ease;
 }
 
 .sobre-cta:hover {
@@ -1795,7 +1200,7 @@ body.pagina-tutoriais {
     border: 1px solid var(--borda);
     border-radius: 15px;
     background: var(--branco);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--sombra);
 }
 
 .sobre-texto-card p,
@@ -1813,18 +1218,19 @@ body.pagina-tutoriais {
 /* Objetivo geral */
 
 .objetivo-card {
-    max-width: 850px;
-    margin: 0 auto;
-    padding: 35px;
     display: flex;
     align-items: center;
     gap: 25px;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
     border-radius: 15px;
     background: var(--branco);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--sombra);
 }
 
 .objetivo-icone {
+    flex-shrink: 0;
     font-size: 48px;
 }
 
@@ -1838,7 +1244,7 @@ body.pagina-tutoriais {
 
 .sobre-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -1847,12 +1253,13 @@ body.pagina-tutoriais {
     border: 1px solid var(--borda);
     border-radius: 14px;
     background: var(--branco);
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(20, 60, 38, .03);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .sobre-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+    box-shadow: var(--sombra-hover);
 }
 
 .sobre-card-icone {
@@ -1867,6 +1274,7 @@ body.pagina-tutoriais {
 }
 
 .sobre-card p {
+    margin: 0;
     color: var(--texto-suave);
     font-size: 13px;
     line-height: 1.7;
@@ -1881,14 +1289,15 @@ body.pagina-tutoriais {
     border-left: 4px solid var(--verde);
     border-radius: 10px;
     background: var(--branco);
+    box-shadow: var(--sombra);
 }
 
 /* Chamada final */
 
 .sobre-chamada {
     padding: 65px 20px;
-    background: var(--verde);
     color: var(--branco);
+    background: var(--verde);
     text-align: center;
 }
 
@@ -1899,18 +1308,18 @@ body.pagina-tutoriais {
 
 .sobre-chamada p {
     margin-bottom: 25px;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, .9);
     line-height: 1.7;
 }
 
 .sobre-chamada a {
     display: inline-block;
     padding: 13px 25px;
-    border-radius: 8px;
-    background: var(--branco);
     color: var(--verde-escuro);
+    background: var(--branco);
+    border-radius: 8px;
     font-weight: 700;
-    text-decoration: none;
+    transition: background .2s ease;
 }
 
 .sobre-chamada a:hover {
@@ -1927,8 +1336,8 @@ body.pagina-tutoriais {
 
 .sobre-footer .sobre-container {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 15px;
 }
 
@@ -1938,19 +1347,54 @@ body.pagina-tutoriais {
     font-size: 13px;
 }
 
-.sobre-footer a {
-    text-decoration: none;
-}
-
 .sobre-footer a:hover {
     color: var(--verde);
 }
 
-/* Responsividade */
+
+/* =====================================================
+   8. RESPONSIVIDADE
+===================================================== */
+
+/* Tablets e telas médias */
 
 @media (max-width: 900px) {
+
+    /* Início */
+
+    .inicio-hero-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .inicio-texto {
+        text-align: center;
+    }
+
+    .inicio-texto p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .inicio-botoes {
+        justify-content: center;
+    }
+
+    .inicio-imagem {
+        width: min(100%, 480px);
+        min-height: 280px;
+        margin: 0 auto;
+    }
+
+    .beneficios-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Sobre */
+
     .sobre-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .sobre-header-container {
@@ -1959,18 +1403,166 @@ body.pagina-tutoriais {
     }
 
     .sobre-nav {
-        flex-wrap: wrap;
         justify-content: center;
         gap: 18px;
     }
+
 }
 
+
+/* Celulares */
+
 @media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 15px;
+    }
+
+    /* Início */
+
+    .inicio-header .inicio-container,
+    .inicio-header-conteudo {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 0;
+        gap: 12px;
+    }
+
+    .inicio-nav {
+        justify-content: center;
+        width: 100%;
+        gap: 5px;
+    }
+
+    .inicio-nav a {
+        padding: 8px 10px;
+        font-size: .88rem;
+    }
+
+    .inicio-hero {
+        min-height: auto;
+        padding: 40px 0;
+    }
+
+    .inicio-hero-conteudo {
+        width: calc(100% - 30px);
+    }
+
+    .inicio-texto h2 {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+
+    .inicio-imagem {
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .inicio-beneficios {
+        padding: 45px 0;
+    }
+
+    .beneficios-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .beneficio-card {
+        min-height: auto;
+        padding: 24px;
+    }
+
+    .inicio-chamada {
+        padding: 45px 18px;
+    }
+
+    .inicio-footer .inicio-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Tutoriais */
+
+    .pagina-tutoriais .cabecalho {
+        position: relative;
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .pagina-tutoriais .logo {
+        text-align: center;
+    }
+
+    .pagina-tutoriais .cabecalho nav {
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .pagina-tutoriais .cabecalho nav a {
+        padding: 8px 10px;
+        font-size: .9rem;
+    }
+
+    .tutoriais-container {
+        width: calc(100% - 28px);
+        padding-top: 30px;
+    }
+
+    .introducao-tutoriais h2 {
+        font-size: 2rem;
+    }
+
+    .busca-tutoriais {
+        padding: 0;
+        margin: 25px auto 30px;
+    }
+
+    .busca-tutoriais input,
+    #buscar-tutorial {
+        width: 100%;
+        height: 50px;
+    }
+
+    .card-tutorial,
+    .tutorial-card {
+        padding: 18px;
+    }
+
+    .card-tutorial video,
+    .tutorial-card video {
+        max-height: 300px;
+    }
+
+    .form-comentario button {
+        width: 100%;
+    }
+
+    .acoes-comentario {
+        flex-wrap: wrap;
+    }
+
+    /* Cadastro */
+
+    .cadastro-container,
+    .cadastro-layout,
+    .formulario-autenticacao {
+        width: calc(100% - 28px);
+        margin: 25px auto;
+        padding: 24px 18px;
+    }
+
+    /* Sobre */
+
     .sobre-header-container {
-        padding: 15px;
+        padding: 15px 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
     }
 
     .sobre-nav {
+        justify-content: center;
         gap: 13px;
     }
 
@@ -1998,8 +1590,8 @@ body.pagina-tutoriais {
 
     .objetivo-card {
         flex-direction: column;
-        text-align: center;
         padding: 25px;
+        text-align: center;
     }
 
     .sobre-texto-card,
@@ -2012,7 +1604,27 @@ body.pagina-tutoriais {
         text-align: center;
     }
 }
-.sobre-page {
-    background-color: #f7faf7;
-    color: #202a24;
+
+
+/* =====================================================
+   9. ACESSIBILIDADE
+===================================================== */
+
+:focus-visible {
+    outline: 3px solid rgba(8, 122, 45, .4);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }

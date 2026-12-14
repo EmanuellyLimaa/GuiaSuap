@@ -76,5 +76,50 @@
 
     <script src="{% static 'js/script.js' %}"></script>
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const campoPesquisa = document.getElementById("buscar-tutorial");
+    const listaTutoriais = document.getElementById("lista-tutoriais");
+    const mensagemVazia = document.getElementById("nenhum-tutorial");
+
+    if (!campoPesquisa || !listaTutoriais) {
+        return;
+    }
+
+    campoPesquisa.addEventListener("input", function () {
+        const pesquisa = campoPesquisa.value
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+        const cards = listaTutoriais.querySelectorAll(
+            ".card-tutorial, .tutorial-card"
+        );
+
+        let encontrados = 0;
+
+        cards.forEach(function (card) {
+            const conteudo = card.textContent
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            const corresponde = conteudo.includes(pesquisa);
+
+            card.style.display = corresponde ? "" : "none";
+
+            if (corresponde) {
+                encontrados++;
+            }
+        });
+
+        if (mensagemVazia) {
+            mensagemVazia.hidden = encontrados > 0;
+        }
+    });
+});
+</script>
 </body>
 </html>

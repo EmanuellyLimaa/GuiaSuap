@@ -30,7 +30,7 @@
                 {% endfor %}
             {% endif %}
 
-            <form method="post" enctype="multipart/form-data">
+            <form method="post">
                 {% csrf_token %}
 
                 {% if form.non_field_errors %}
@@ -53,19 +53,6 @@
                     </label>
                     {{ form.email }}
                     {{ form.email.errors }}
-                </div>
-
-                <div class="campo campo-foto-perfil">
-                    <label for="{{ form.foto_perfil.id_for_label }}">
-                        Foto de perfil (opcional)
-                    </label>
-
-                    <p class="ajuda-foto">
-                        Escolha uma foto para personalizar sua conta.
-                    </p>
-
-                    {{ form.foto_perfil }}
-                    {{ form.foto_perfil.errors }}
                 </div>
 
                 <div class="campo">

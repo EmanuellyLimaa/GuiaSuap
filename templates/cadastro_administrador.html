@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Cadastro Administrativo - GuiaSuap </title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <main class="paginas-cadastro">
+        <section class="cadastro-container">
+
+            <div class="logo">
+                <h1> Guia <span>Suap </span></h1>
+                <p> Desbravando o SUAP sem mistérios </p>
+            </div>
+
+            <h2>Cadastro de administrador</h2>
+            <p class="descricao">
+                Crie sua conta para acessar a área administrativa do GuiaSuap.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="mensagem {{ message.tags }}">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="erros">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="campo">
+                    <label for="{{ form.nome_completo.id_for_label }}">
+                        Nome completo
+                    </label>
+                    {{ form.nome_completo }}
+                    {{ form.nome_completo.errors }}
+                </div>
+
+                <div class="campo">
+                    <label for="{{ form.email.id_for_label }}">
+                        E-mail
+                    </label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="campo">
+                    <label for="{{ form.password1.id_for_label }}">
+                        Senha
+                    </label>
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </div>
+
+                <div class="campo">
+                    <label for="{{ form.password2.id_for_label }}">
+                        Confirmar senha
+                    </label>
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </div>
+
+                <button type="submit">Criar conta administrativa</button>
+            </form>
+
+            <p class="login-link">
+                Já possui uma conta administrativa?
+                <a href="{% url 'login_administrador' %}">
+                    Entrar
+                </a>
+            </p>
+
+        </section>
+    </main>
+
+</body>
+</html>

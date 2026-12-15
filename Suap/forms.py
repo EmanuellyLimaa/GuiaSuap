@@ -12,17 +12,11 @@ class CadastroForm(UserCreationForm):
 
     email = forms.EmailField(label='E-mail')
 
-    foto_perfil = forms.ImageField(
-        label='Foto de perfil',
-        required=False
-    )
-
     class Meta:
         model = Usuario
         fields = [
             'nome_completo',
             'email',
-            'foto_perfil',
             'password1',
             'password2'
         ]
@@ -45,12 +39,12 @@ class CadastroForm(UserCreationForm):
         usuario.username = email
         usuario.email = email
         usuario.nome_completo = self.cleaned_data['nome_completo']
-        usuario.foto_perfil = self.cleaned_data.get('foto_perfil')
 
         if commit:
             usuario.save()
 
         return usuario
+
 
 class TutorialForm(forms.ModelForm):
     class Meta:

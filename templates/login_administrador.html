@@ -21,7 +21,7 @@
                 >
             </div>
 
-            <h2>Área administrativa</h2>
+            <h2> Área administrativa </h2>
 
             <p>
                 Gerencie os conteúdos e recursos do GuiaSuap
@@ -29,29 +29,26 @@
             </p>
 
             <div class="admin-features">
-
                 <div class="admin-features-icon">✓</div>
                 <div>
-                    <strong>Gerencie conteúdos</strong>
-                    <p>Adicione e atualize tutoriais.</p>
+                    <strong> Gerencie conteúdos </strong>
+                    <p> Adicione e atualize tutoriais. </p>
                 </div>
             </div>
 
             <div class="admin-features">
                 <div class="admin-features-icon">✓</div>
                 <div>
-                    <strong>Gerencie usuários</strong>
-                    <p>Controle o acesso administrativo.</p>
+                    <strong> Gerencie usuários </strong>
+                    <p> Controle o acesso administrativo. </p>
                 </div>
             </div>
 
             <div class="admin-features">
-
                 <div class="admin-features-icon">✓</div>
-
                 <div>
-                    <strong>Administre o sistema</strong>
-                    <p>Mantenha o GuiaSuap organizado.</p>
+                    <strong> Administre o sistema </strong>
+                    <p> Mantenha o GuiaSuap organizado. </p>
                 </div>
             </div>
         </section>
@@ -70,7 +67,6 @@
                     a área administrativa.
                 </p>
 
-                <!-- Mensagens de sucesso ou erro -->
                 {% if messages %}
                     {% for message in messages %}
                         <p class="mensagem-login">
@@ -83,15 +79,12 @@
                 <form method="post">
                     {% csrf_token %}
 
-                    <!-- E-mail -->
                     <div class="admin-form-group">
-
                         <label for="email">
                             E-mail administrativo
                         </label>
 
                         <div class="admin-input-container">
-
                             <span class="admin-input-icon">♙</span>
 
                             <input
@@ -105,13 +98,10 @@
                         </div>
                     </div>
 
-                    <!-- Senha -->
                     <div class="admin-form-group">
-
                         <label for="senha">Senha</label>
 
                         <div class="admin-input-container">
-
                             <span class="admin-input-icon">🔒</span>
 
                             <input
@@ -125,9 +115,7 @@
                         </div>
                     </div>
 
-                    <!-- Opções -->
                     <div class="admin-options">
-
                         <label>
                             <input
                                 type="checkbox"
@@ -141,7 +129,6 @@
                         </a>
                     </div>
 
-                    <!-- Botão -->
                     <button
                         type="submit"
                         class="admin-login-button"
@@ -150,9 +137,16 @@
                     </button>
                 </form>
 
+                <!-- Cadastro administrativo -->
+                <p class="cadastro-admin-link">
+                    Ainda não tem uma conta administrativa?
+                    <a href="{% url 'cadastro_administrador' %}">
+                        Cadastre-se aqui
+                    </a>
+                </p>
+
                 <!-- Aviso de segurança -->
                 <div class="admin-security">
-
                     <span>🛡️</span>
 
                     <p>
@@ -160,7 +154,6 @@
                         <br>
                         Seus dados estão protegidos.
                     </p>
-
                 </div>
 
                 <!-- Voltar ao login do aluno -->
@@ -169,6 +162,7 @@
                         ← Voltar para o login
                     </a>
                 </p>
+
             </div>
         </section>
     </div>

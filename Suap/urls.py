@@ -11,6 +11,7 @@ urlpatterns = [
     path('tutoriais/', views.tutoriais, name='tutoriais'),
     path('logout/', views.logout_usuarios, name='logout'),
     path('tutoriais/ajax/', views.ajax_tutoriais, name='ajax_tutoriais'),
+    path('cadastro_administrador/', views.cadastro_administrador, name='cadastro_administrador'),
 
 
     # Gerenciamento de tutoriais pelo administrador

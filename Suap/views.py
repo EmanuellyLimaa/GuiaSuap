@@ -403,3 +403,29 @@ def ajax_tutoriais(request):
 
 def sobre(request):
     return render(request, 'sobre.html')
+
+
+# Cadastro dos administradores
+def cadastro_administrador(request):
+    if request.method == 'POST':
+        form = CadastroForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            usuario = form.save(commit=False)
+            usuario.is_staff = True
+            usuario.is_active = True
+            usuario.save()
+
+            messages.success(
+                request,
+                'Cadastro administrativo realizado! Faça login para continuar.'
+            )
+            return redirect('login_administrador')
+    else:
+        form = CadastroForm()
+
+    return render(
+        request,
+        'cadastro_administrador.html',
+        {'form': form}
+    )
